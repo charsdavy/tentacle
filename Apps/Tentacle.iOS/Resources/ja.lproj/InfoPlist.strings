@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "ローカルネットワーク上のペアリング済みMacターミナルホストに接続します。";
+"NSCameraUsageDescription" = "ペアリング用QRコードの読み取りと端末に添付する写真の撮影に使用します。";

@@ -1,0 +1,4 @@
+// Copy to Local.xcconfig for development on your devices.
+// Replace both placeholders with identifiers registered to your account.
+DEVELOPMENT_TEAM = YOURTEAMID
+TENTACLE_BUNDLE_ID = com.example.tentacle

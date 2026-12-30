@@ -1,0 +1,8 @@
+// iOS 版本号。
+// MARKETING_VERSION 为 App Store 展示版本；CURRENT_PROJECT_VERSION 为构建号。
+// `fastlane ios release` 在 IPA 导出成功后会把实际使用的版本与构建号写回本文件。
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 3
+
+TENTACLE_BUNDLE_ID = cn.charsdavy.tentacle
+#include? "Local.xcconfig"

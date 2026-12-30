@@ -1,0 +1,925 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00BC8DEF5EE688FE9D9134C7 /* TerminalDiffViewerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62FB915D66B3F82628C2C73E /* TerminalDiffViewerViewController.swift */; };
+		01CAC03B87CAF096C53934E0 /* TerminalHostFilePreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6BD4919E428EFD74AD3804A /* TerminalHostFilePreviewViewController.swift */; };
+		046EF505F9262EDCA972C955 /* TerminalOutputPreviewListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E592ECE342DB3A07A2D0941B /* TerminalOutputPreviewListView.swift */; };
+		07C9D860B4933051389907A2 /* RunInspectorDrawer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2ACD6E0D87F4509B2F0B249 /* RunInspectorDrawer.swift */; };
+		0A2AB0FDCC1AD03F99D99D95 /* MultiPlatformKit in Frameworks */ = {isa = PBXBuildFile; productRef = 997984D14A545F8EB249A230 /* MultiPlatformKit */; };
+		1608D9A1682C6C8650EF58A9 /* HostConnectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94E3A50A72A196E9BA0F89C0 /* HostConnectionsView.swift */; };
+		1879E25C96CF41423E41D19F /* RemoteTerminalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F04CAEA74304E3B64F5B055E /* RemoteTerminalViewController.swift */; };
+		19CD2A1C977631FD1FD11D6D /* HostManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4090604B797424DA556B32F /* HostManager.swift */; };
+		1BAEC77D828884A10341318E /* DeviceDirectoryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFBF822B8DD20A550B7E1DAF /* DeviceDirectoryScreen.swift */; };
+		1C7F10854117918AD64D65B0 /* MultiPlatformKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1ABCAB4B9ED929607684A17D /* MultiPlatformKit */; };
+		29DED6C7DD207598B7B79CBA /* TerminalPreviewPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F3062965816782449DB1E66 /* TerminalPreviewPresenter.swift */; };
+		29F6049DD81691149B4D7678 /* WorkspaceTerminalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F6A6942427F6E01B9AAADB /* WorkspaceTerminalStore.swift */; };
+		2AD2A6BB2761B19A9E5C2225 /* TerminalOutputPreviewListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB7C74D163CD3DAA6091A975 /* TerminalOutputPreviewListViewController.swift */; };
+		2AF935E77A482CE7707A18B8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A37C7D655D8C83B3E52F4EFB /* Assets.xcassets */; };
+		2CDADC38A9CCC135F9BDBFE5 /* NewSessionSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE70EB53BCE24F8210DA047 /* NewSessionSheetViewController.swift */; };
+		2D4AEBD55217FC62533A28A8 /* ConnectionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF241FAE5275B4A9BD3ACA3 /* ConnectionsViewController.swift */; };
+		354F54E1CB594531BFBDFED9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 039E951EA9F20AB41681FA48 /* Assets.xcassets */; };
+		3BEF758068A63433B9963D96 /* DiffInlineReviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFB315453BF8380CCC2DFAA /* DiffInlineReviewSheet.swift */; };
+		3D5DDB55E9AC4204D77DB2F2 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E690F8008AAD148BECC1FC6C /* InfoPlist.strings */; };
+		3DA38AE34E069D3F9B53D669 /* TentacleKit in Frameworks */ = {isa = PBXBuildFile; productRef = 95ED1B9AC8702A45CDE33B84 /* TentacleKit */; };
+		468883458984312EDC3F1FD2 /* TerminalRemoteImagePreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EF64379110AEC0AF19F9BA4 /* TerminalRemoteImagePreviewViewController.swift */; };
+		4EAE37702591FAE51CD26194 /* TerminalUI in Frameworks */ = {isa = PBXBuildFile; productRef = 32CC4B04B07AB7CF6BD1E834 /* TerminalUI */; };
+		5250573A0A90872E82F6CB29 /* RelayHandoffSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FB865577F70804C9380A0D5 /* RelayHandoffSheet.swift */; };
+		52D6D27E2B7C8F5CBB3AE409 /* AppAppearanceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721217372BB7B9B2F92DBC8B /* AppAppearanceManager.swift */; };
+		5CE27872F5ED349BA7737445 /* RelayHandoffViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7668E93A11051A091AEE75C6 /* RelayHandoffViewController.swift */; };
+		5F9F14BA7DC0DE6236978AE9 /* TentacleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 626A26C721DE995098AD70AA /* TentacleApp.swift */; };
+		61246A431E907D573E2384E6 /* AgentSessionHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861AC9EC6964BBC64FA86BBC /* AgentSessionHistoryView.swift */; };
+		6A488DFF5D59B26B9448D88B /* TerminalSessionHistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE72DB30E0BDD62AAB126E57 /* TerminalSessionHistoryViewController.swift */; };
+		6C868425B1B8722DF5EF8903 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A642C063B33FFDDBD82C07 /* SceneDelegate.swift */; };
+		6DF29841677BFEE00F0E8047 /* OrchestrationPillBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95A69F88FA31C761500C231A /* OrchestrationPillBar.swift */; };
+		768A813311ECBACFC209F0E5 /* PlaybookLaunchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60659DD8B0310CA3147ECC12 /* PlaybookLaunchViewController.swift */; };
+		7B65E5B32AC311D62F5F69C4 /* WorkspaceSplitViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB24F2D7CE193109A70F3613 /* WorkspaceSplitViewController.swift */; };
+		7E54E4CCCDAE0A12E7EA656F /* WorkspaceSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF1590EEBE7E76651261F444 /* WorkspaceSidebar.swift */; };
+		811DE2E6035547D31D16EA52 /* RelayBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8B04451595C1A76E7A44082 /* RelayBannerView.swift */; };
+		8648978692C5B8363BF77FEA /* AgentSessionHistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F8FF414FF7BD3697C7E6E90 /* AgentSessionHistoryViewController.swift */; };
+		8747AA1220BB5D236C2BC425 /* TentacleKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0122A597C4118A99802D6678 /* TentacleKit */; };
+		8FD7F12B283AEB323195C018 /* SystemScreenSharingBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43691DE4C47AB1F89DD67E13 /* SystemScreenSharingBridge.swift */; };
+		90AD87F020B218C94EB55267 /* AppSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010D2B0B2A815ADE1C38F981 /* AppSettingsView.swift */; };
+		93DDAC0D5ECF3627839AA8B9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF925DB050463D281F050ADB /* AppDelegate.swift */; };
+		9C9405E5FEF51CD466F4DF68 /* TerminalOutputSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7093421E85B5DAF86A04E90 /* TerminalOutputSelectionViewController.swift */; };
+		9E72638797568597D6D00539 /* AttentionInboxPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3301D3EC16D36D0407FF97F7 /* AttentionInboxPopover.swift */; };
+		AD4A2D0B79650837A67F3BF0 /* QRScannerCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B0EECACD072FAD68366C5D2 /* QRScannerCardView.swift */; };
+		AE68E7DAA48C1267FDBB61F2 /* ScreenSharingCredentialsVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A1C5C28F9619E6C12929B17 /* ScreenSharingCredentialsVault.swift */; };
+		B05E9107740CFEC0BD4CD7FD /* TerminalInputAccessoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2ABCFBAE11C36E4590F6BE1 /* TerminalInputAccessoryView.swift */; };
+		B272545E4597F429AE168183 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 2FE0AEAF081C2FD407BD6E95 /* LaunchScreen.storyboard */; };
+		BA3252D8EE853A6E7224FC13 /* TerminalUI in Frameworks */ = {isa = PBXBuildFile; productRef = 9FFF179DDE618F869500D3D7 /* TerminalUI */; };
+		BE118E0BA0E052580F2AFEC9 /* DeviceDirectoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7009F46DDF87238C41942A98 /* DeviceDirectoryViewController.swift */; };
+		BED084C507AC07539461220D /* TerminalPreviewViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 210A6D9B302EA3DB6ED6195D /* TerminalPreviewViews.swift */; };
+		C28D77319AFAC0662A80B108 /* TerminalConnectionBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBFCE5993FC4758653EFE28 /* TerminalConnectionBannerView.swift */; };
+		D1085F0C32CAEC3494378684 /* ScrollbarAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C99903F932D8688EF9EC5E0 /* ScrollbarAppearance.swift */; };
+		D4FB2F964E24B10C7551CDC0 /* AttentionInboxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47D3B8686BCE5CFE27D8FC92 /* AttentionInboxViewController.swift */; };
+		D77502134504B87392C42F29 /* DirectConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5FDEDEC2A228365A8073C5 /* DirectConnectionView.swift */; };
+		D8930D3351D4CDD252F25F72 /* HostSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50351E3A99F0AADD66162A00 /* HostSettingsView.swift */; };
+		E3FEEE26A2B4067BEB96EAF4 /* com.tentacle.host.plist in Resources */ = {isa = PBXBuildFile; fileRef = BDBE13D187820486B7D123A0 /* com.tentacle.host.plist */; };
+		E42B7C330707C90C507DE4B3 /* ExternalEditorLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43B6D9AF5DA7D560F5CC8C20 /* ExternalEditorLauncher.swift */; };
+		EBA4C14CE28FDD7C71095EBE /* ConnectionFormViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C648E3130A2CA3E18E391968 /* ConnectionFormViewController.swift */; };
+		F77C233E4036E574806AF96C /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D6F696A0A809365F7C0C34D3 /* InfoPlist.strings */; };
+		FB1DD0B74B5A6AFDC6AE9A5C /* PlaybookLauncherSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58013F52D6EE73E96AEB6AC4 /* PlaybookLauncherSheet.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		010D2B0B2A815ADE1C38F981 /* AppSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsView.swift; sourceTree = "<group>"; };
+		02C7577269A4AE534B550917 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		039E951EA9F20AB41681FA48 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		03B526A598525061B7152E49 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		07E800957172E6605E24B6A2 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		0829664E856B90E9B5A3F9DC /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		0CA7E7FE35313751F7967900 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		16489C9D6108B8C75DE1B5F6 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		1A1C5C28F9619E6C12929B17 /* ScreenSharingCredentialsVault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSharingCredentialsVault.swift; sourceTree = "<group>"; };
+		1EBFCE5993FC4758653EFE28 /* TerminalConnectionBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalConnectionBannerView.swift; sourceTree = "<group>"; };
+		1EF64379110AEC0AF19F9BA4 /* TerminalRemoteImagePreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalRemoteImagePreviewViewController.swift; sourceTree = "<group>"; };
+		1F5FDEDEC2A228365A8073C5 /* DirectConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectConnectionView.swift; sourceTree = "<group>"; };
+		210A6D9B302EA3DB6ED6195D /* TerminalPreviewViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalPreviewViews.swift; sourceTree = "<group>"; };
+		2AAFE72428D47590F9963D98 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3301D3EC16D36D0407FF97F7 /* AttentionInboxPopover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttentionInboxPopover.swift; sourceTree = "<group>"; };
+		33361B2976A60AE35C517C7B /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
+		3884D3605286D4434BB39F76 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3FE70EB53BCE24F8210DA047 /* NewSessionSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSessionSheetViewController.swift; sourceTree = "<group>"; };
+		43691DE4C47AB1F89DD67E13 /* SystemScreenSharingBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemScreenSharingBridge.swift; sourceTree = "<group>"; };
+		43B6D9AF5DA7D560F5CC8C20 /* ExternalEditorLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalEditorLauncher.swift; sourceTree = "<group>"; };
+		46F10C269067B1D87029AE5C /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
+		47D3B8686BCE5CFE27D8FC92 /* AttentionInboxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttentionInboxViewController.swift; sourceTree = "<group>"; };
+		48F6A6942427F6E01B9AAADB /* WorkspaceTerminalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceTerminalStore.swift; sourceTree = "<group>"; };
+		4C99903F932D8688EF9EC5E0 /* ScrollbarAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollbarAppearance.swift; sourceTree = "<group>"; };
+		4F8FF414FF7BD3697C7E6E90 /* AgentSessionHistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSessionHistoryViewController.swift; sourceTree = "<group>"; };
+		4FD7F9BE2B25DDB6F011F685 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		50351E3A99F0AADD66162A00 /* HostSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostSettingsView.swift; sourceTree = "<group>"; };
+		5251158EF25F7827EFCDEEA7 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		58013F52D6EE73E96AEB6AC4 /* PlaybookLauncherSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybookLauncherSheet.swift; sourceTree = "<group>"; };
+		5AFB315453BF8380CCC2DFAA /* DiffInlineReviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffInlineReviewSheet.swift; sourceTree = "<group>"; };
+		5B0EECACD072FAD68366C5D2 /* QRScannerCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerCardView.swift; sourceTree = "<group>"; };
+		5F3062965816782449DB1E66 /* TerminalPreviewPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalPreviewPresenter.swift; sourceTree = "<group>"; };
+		60659DD8B0310CA3147ECC12 /* PlaybookLaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybookLaunchViewController.swift; sourceTree = "<group>"; };
+		626A26C721DE995098AD70AA /* TentacleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TentacleApp.swift; sourceTree = "<group>"; };
+		62FB915D66B3F82628C2C73E /* TerminalDiffViewerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalDiffViewerViewController.swift; sourceTree = "<group>"; };
+		634853D1535D9B37DCDF997C /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		6FB865577F70804C9380A0D5 /* RelayHandoffSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayHandoffSheet.swift; sourceTree = "<group>"; };
+		7009F46DDF87238C41942A98 /* DeviceDirectoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDirectoryViewController.swift; sourceTree = "<group>"; };
+		721217372BB7B9B2F92DBC8B /* AppAppearanceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAppearanceManager.swift; sourceTree = "<group>"; };
+		7668E93A11051A091AEE75C6 /* RelayHandoffViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayHandoffViewController.swift; sourceTree = "<group>"; };
+		7B26A09940BE184403879073 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		7CE94BAF87F401AF956D48A1 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		818118153FE2E3F90922C0C3 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
+		861AC9EC6964BBC64FA86BBC /* AgentSessionHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSessionHistoryView.swift; sourceTree = "<group>"; };
+		88A642C063B33FFDDBD82C07 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		94E3A50A72A196E9BA0F89C0 /* HostConnectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostConnectionsView.swift; sourceTree = "<group>"; };
+		95A69F88FA31C761500C231A /* OrchestrationPillBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrchestrationPillBar.swift; sourceTree = "<group>"; };
+		9BBE45F9640AE04E8B487586 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A37C7D655D8C83B3E52F4EFB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A4A1925756D91D0B07E5237A /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A6BD4919E428EFD74AD3804A /* TerminalHostFilePreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalHostFilePreviewViewController.swift; sourceTree = "<group>"; };
+		AAF241FAE5275B4A9BD3ACA3 /* ConnectionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionsViewController.swift; sourceTree = "<group>"; };
+		AB24F2D7CE193109A70F3613 /* WorkspaceSplitViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceSplitViewController.swift; sourceTree = "<group>"; };
+		AC21009E7D21CFEB24B6D4B9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B028E6AD100B7755BCD5A395 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B16686F6B3C01A61F05C50C3 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B311F4EC6DFA74B78A735F95 /* Tentacle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = "Tentacle-macOS.app"; path = Tentacle.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BDBE13D187820486B7D123A0 /* com.tentacle.host.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = com.tentacle.host.plist; sourceTree = "<group>"; };
+		BF1590EEBE7E76651261F444 /* WorkspaceSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceSidebar.swift; sourceTree = "<group>"; };
+		C2ABCFBAE11C36E4590F6BE1 /* TerminalInputAccessoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalInputAccessoryView.swift; sourceTree = "<group>"; };
+		C648E3130A2CA3E18E391968 /* ConnectionFormViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionFormViewController.swift; sourceTree = "<group>"; };
+		CCF831F09BDC04CD82513AD1 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		CE72DB30E0BDD62AAB126E57 /* TerminalSessionHistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalSessionHistoryViewController.swift; sourceTree = "<group>"; };
+		CEFD92CB16A42C7D0A0A930D /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		CF925DB050463D281F050ADB /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D157BFB60EBDCD5EE5444DAD /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		D4090604B797424DA556B32F /* HostManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostManager.swift; sourceTree = "<group>"; };
+		D7D5E08CF32F08D6BD8CBBB5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		DB7C74D163CD3DAA6091A975 /* TerminalOutputPreviewListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalOutputPreviewListViewController.swift; sourceTree = "<group>"; };
+		DBB0C783F44DA2387748ACC1 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E1801E2022CF9786ACF52E82 /* TentacleModules */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TentacleModules; path = Packages/TentacleModules; sourceTree = SOURCE_ROOT; };
+		E592ECE342DB3A07A2D0941B /* TerminalOutputPreviewListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalOutputPreviewListView.swift; sourceTree = "<group>"; };
+		E5C98B70ADD01BB036A507D2 /* Tentacle.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; name = "Tentacle-iOS.app"; path = Tentacle.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E8B04451595C1A76E7A44082 /* RelayBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayBannerView.swift; sourceTree = "<group>"; };
+		ED418AA68491098F03EF595E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F04CAEA74304E3B64F5B055E /* RemoteTerminalViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTerminalViewController.swift; sourceTree = "<group>"; };
+		F06D69F15F8CA46F9C9BA093 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F2ACD6E0D87F4509B2F0B249 /* RunInspectorDrawer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunInspectorDrawer.swift; sourceTree = "<group>"; };
+		F3E3D573D973DBA4BF9A0B4C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		F7093421E85B5DAF86A04E90 /* TerminalOutputSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalOutputSelectionViewController.swift; sourceTree = "<group>"; };
+		F742F74483EE2CE3C705AE91 /* Tentacle-iOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Tentacle-iOS.xcconfig"; sourceTree = "<group>"; };
+		F83DA9BFD4F731239C7DB088 /* Tentacle-macOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Tentacle-macOS.xcconfig"; sourceTree = "<group>"; };
+		FF8A0875DD9C5E22AC757B52 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		FFBF822B8DD20A550B7E1DAF /* DeviceDirectoryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDirectoryScreen.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6D7F0233C1B6A9BFCBF755A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DA38AE34E069D3F9B53D669 /* TentacleKit in Frameworks */,
+				1C7F10854117918AD64D65B0 /* MultiPlatformKit in Frameworks */,
+				BA3252D8EE853A6E7224FC13 /* TerminalUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		77531951335576262C915CDF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8747AA1220BB5D236C2BC425 /* TentacleKit in Frameworks */,
+				0A2AB0FDCC1AD03F99D99D95 /* MultiPlatformKit in Frameworks */,
+				4EAE37702591FAE51CD26194 /* TerminalUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		05AB2361BE4B0D2186B11B43 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				039E951EA9F20AB41681FA48 /* Assets.xcassets */,
+				D6F696A0A809365F7C0C34D3 /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		08A19C05EA1F2C3AB50FAC16 /* Tentacle.macOS */ = {
+			isa = PBXGroup;
+			children = (
+				D7D5E08CF32F08D6BD8CBBB5 /* Info.plist */,
+				626A26C721DE995098AD70AA /* TentacleApp.swift */,
+				55EA62C9915197D4CA30C6CF /* Devices */,
+				69E4D19A988A4A284C9AF029 /* Host */,
+				05AB2361BE4B0D2186B11B43 /* Resources */,
+				DF6CBD9E93102F2857E474FE /* ScreenSharing */,
+				7E5CAB29BB9E537E1165E3FB /* Service */,
+				6E85C0864B3042BB63BBBD63 /* Settings */,
+			);
+			path = Tentacle.macOS;
+			sourceTree = "<group>";
+		};
+		18D5CB2E752D86FA9F02F67E /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				E1801E2022CF9786ACF52E82 /* TentacleModules */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		55EA62C9915197D4CA30C6CF /* Devices */ = {
+			isa = PBXGroup;
+			children = (
+				861AC9EC6964BBC64FA86BBC /* AgentSessionHistoryView.swift */,
+				3301D3EC16D36D0407FF97F7 /* AttentionInboxPopover.swift */,
+				FFBF822B8DD20A550B7E1DAF /* DeviceDirectoryScreen.swift */,
+				5AFB315453BF8380CCC2DFAA /* DiffInlineReviewSheet.swift */,
+				1F5FDEDEC2A228365A8073C5 /* DirectConnectionView.swift */,
+				43B6D9AF5DA7D560F5CC8C20 /* ExternalEditorLauncher.swift */,
+				94E3A50A72A196E9BA0F89C0 /* HostConnectionsView.swift */,
+				95A69F88FA31C761500C231A /* OrchestrationPillBar.swift */,
+				58013F52D6EE73E96AEB6AC4 /* PlaybookLauncherSheet.swift */,
+				E8B04451595C1A76E7A44082 /* RelayBannerView.swift */,
+				6FB865577F70804C9380A0D5 /* RelayHandoffSheet.swift */,
+				F2ACD6E0D87F4509B2F0B249 /* RunInspectorDrawer.swift */,
+				E592ECE342DB3A07A2D0941B /* TerminalOutputPreviewListView.swift */,
+				210A6D9B302EA3DB6ED6195D /* TerminalPreviewViews.swift */,
+				BF1590EEBE7E76651261F444 /* WorkspaceSidebar.swift */,
+				48F6A6942427F6E01B9AAADB /* WorkspaceTerminalStore.swift */,
+			);
+			path = Devices;
+			sourceTree = "<group>";
+		};
+		586BD5FA22B69BEB06A56D36 /* Tentacle.iOS */ = {
+			isa = PBXGroup;
+			children = (
+				721217372BB7B9B2F92DBC8B /* AppAppearanceManager.swift */,
+				CF925DB050463D281F050ADB /* AppDelegate.swift */,
+				3884D3605286D4434BB39F76 /* Info.plist */,
+				88A642C063B33FFDDBD82C07 /* SceneDelegate.swift */,
+				E9BF1F2274500FB69863647C /* Devices */,
+				B41D6536E4D1F0C2D5B69431 /* Resources */,
+			);
+			path = Tentacle.iOS;
+			sourceTree = "<group>";
+		};
+		5C69A3D1A70C0D1C00BC1CB6 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F742F74483EE2CE3C705AE91 /* Tentacle-iOS.xcconfig */,
+				F83DA9BFD4F731239C7DB088 /* Tentacle-macOS.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		657C0234CB04575F416F52F2 = {
+			isa = PBXGroup;
+			children = (
+				AC74F4D2AD52F55F7D514F2F /* Apps */,
+				5C69A3D1A70C0D1C00BC1CB6 /* Config */,
+				18D5CB2E752D86FA9F02F67E /* Packages */,
+				E70C9C9D1F4D7D13CE3C03CE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		69E4D19A988A4A284C9AF029 /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				D4090604B797424DA556B32F /* HostManager.swift */,
+				50351E3A99F0AADD66162A00 /* HostSettingsView.swift */,
+			);
+			path = Host;
+			sourceTree = "<group>";
+		};
+		6E85C0864B3042BB63BBBD63 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				010D2B0B2A815ADE1C38F981 /* AppSettingsView.swift */,
+				4C99903F932D8688EF9EC5E0 /* ScrollbarAppearance.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		7E5CAB29BB9E537E1165E3FB /* Service */ = {
+			isa = PBXGroup;
+			children = (
+				BDBE13D187820486B7D123A0 /* com.tentacle.host.plist */,
+			);
+			path = Service;
+			sourceTree = "<group>";
+		};
+		8D387262437BBEEBA84162FA /* Launch */ = {
+			isa = PBXGroup;
+			children = (
+				2FE0AEAF081C2FD407BD6E95 /* LaunchScreen.storyboard */,
+			);
+			path = Launch;
+			sourceTree = "<group>";
+		};
+		AC74F4D2AD52F55F7D514F2F /* Apps */ = {
+			isa = PBXGroup;
+			children = (
+				586BD5FA22B69BEB06A56D36 /* Tentacle.iOS */,
+				08A19C05EA1F2C3AB50FAC16 /* Tentacle.macOS */,
+			);
+			path = Apps;
+			sourceTree = "<group>";
+		};
+		B41D6536E4D1F0C2D5B69431 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A37C7D655D8C83B3E52F4EFB /* Assets.xcassets */,
+				E690F8008AAD148BECC1FC6C /* InfoPlist.strings */,
+				8D387262437BBEEBA84162FA /* Launch */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DF6CBD9E93102F2857E474FE /* ScreenSharing */ = {
+			isa = PBXGroup;
+			children = (
+				1A1C5C28F9619E6C12929B17 /* ScreenSharingCredentialsVault.swift */,
+				43691DE4C47AB1F89DD67E13 /* SystemScreenSharingBridge.swift */,
+			);
+			path = ScreenSharing;
+			sourceTree = "<group>";
+		};
+		E70C9C9D1F4D7D13CE3C03CE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E5C98B70ADD01BB036A507D2 /* Tentacle.app */,
+				B311F4EC6DFA74B78A735F95 /* Tentacle.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E9BF1F2274500FB69863647C /* Devices */ = {
+			isa = PBXGroup;
+			children = (
+				4F8FF414FF7BD3697C7E6E90 /* AgentSessionHistoryViewController.swift */,
+				47D3B8686BCE5CFE27D8FC92 /* AttentionInboxViewController.swift */,
+				C648E3130A2CA3E18E391968 /* ConnectionFormViewController.swift */,
+				AAF241FAE5275B4A9BD3ACA3 /* ConnectionsViewController.swift */,
+				7009F46DDF87238C41942A98 /* DeviceDirectoryViewController.swift */,
+				3FE70EB53BCE24F8210DA047 /* NewSessionSheetViewController.swift */,
+				60659DD8B0310CA3147ECC12 /* PlaybookLaunchViewController.swift */,
+				5B0EECACD072FAD68366C5D2 /* QRScannerCardView.swift */,
+				7668E93A11051A091AEE75C6 /* RelayHandoffViewController.swift */,
+				F04CAEA74304E3B64F5B055E /* RemoteTerminalViewController.swift */,
+				1EBFCE5993FC4758653EFE28 /* TerminalConnectionBannerView.swift */,
+				62FB915D66B3F82628C2C73E /* TerminalDiffViewerViewController.swift */,
+				A6BD4919E428EFD74AD3804A /* TerminalHostFilePreviewViewController.swift */,
+				C2ABCFBAE11C36E4590F6BE1 /* TerminalInputAccessoryView.swift */,
+				DB7C74D163CD3DAA6091A975 /* TerminalOutputPreviewListViewController.swift */,
+				F7093421E85B5DAF86A04E90 /* TerminalOutputSelectionViewController.swift */,
+				5F3062965816782449DB1E66 /* TerminalPreviewPresenter.swift */,
+				1EF64379110AEC0AF19F9BA4 /* TerminalRemoteImagePreviewViewController.swift */,
+				CE72DB30E0BDD62AAB126E57 /* TerminalSessionHistoryViewController.swift */,
+				AB24F2D7CE193109A70F3613 /* WorkspaceSplitViewController.swift */,
+			);
+			path = Devices;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B24EA3B9184BE337CB865656 /* Tentacle-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A53F9F7E83F8AB305C82339 /* Build configuration list for PBXNativeTarget "Tentacle-macOS" */;
+			buildPhases = (
+				1C49D7CFFAB0C8BDD69E2393 /* Sources */,
+				9186E257A50EE730AA3B516C /* Resources */,
+				6D7F0233C1B6A9BFCBF755A2 /* Frameworks */,
+				0C04440528E01EF36C8E2D75 /* Bundle native host helpers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Tentacle-macOS";
+			packageProductDependencies = (
+				95ED1B9AC8702A45CDE33B84 /* TentacleKit */,
+				1ABCAB4B9ED929607684A17D /* MultiPlatformKit */,
+				9FFF179DDE618F869500D3D7 /* TerminalUI */,
+			);
+			productName = "Tentacle-macOS";
+			productReference = B311F4EC6DFA74B78A735F95 /* Tentacle.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EB8DC078F99C8A84DEF98A9D /* Tentacle-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FD89E35FCC26B931FDB719FF /* Build configuration list for PBXNativeTarget "Tentacle-iOS" */;
+			buildPhases = (
+				0C340E1824E2F25AE8C1C06F /* Sources */,
+				6205B1A5E48CA751D27CBC4B /* Resources */,
+				77531951335576262C915CDF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Tentacle-iOS";
+			packageProductDependencies = (
+				0122A597C4118A99802D6678 /* TentacleKit */,
+				997984D14A545F8EB249A230 /* MultiPlatformKit */,
+				32CC4B04B07AB7CF6BD1E834 /* TerminalUI */,
+			);
+			productName = "Tentacle-iOS";
+			productReference = E5C98B70ADD01BB036A507D2 /* Tentacle.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E96EF2D773B513411524AC92 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					B24EA3B9184BE337CB865656 = {
+						ProvisioningStyle = "$(TENTACLE_CODE_SIGN_STYLE)";
+					};
+					EB8DC078F99C8A84DEF98A9D = {
+						ProvisioningStyle = "$(TENTACLE_CODE_SIGN_STYLE)";
+					};
+				};
+			};
+			buildConfigurationList = 1A3D50E149E7269CA72A77E4 /* Build configuration list for PBXProject "Tentacle" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				de,
+				en,
+				es,
+				fr,
+				ja,
+				ko,
+				"pt-BR",
+				"zh-Hans",
+				"zh-Hant",
+			);
+			mainGroup = 657C0234CB04575F416F52F2;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C6A29464A272BFD745064F30 /* XCLocalSwiftPackageReference "Packages/TentacleModules" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 657C0234CB04575F416F52F2;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EB8DC078F99C8A84DEF98A9D /* Tentacle-iOS */,
+				B24EA3B9184BE337CB865656 /* Tentacle-macOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6205B1A5E48CA751D27CBC4B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2AF935E77A482CE7707A18B8 /* Assets.xcassets in Resources */,
+				3D5DDB55E9AC4204D77DB2F2 /* InfoPlist.strings in Resources */,
+				B272545E4597F429AE168183 /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9186E257A50EE730AA3B516C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				354F54E1CB594531BFBDFED9 /* Assets.xcassets in Resources */,
+				F77C233E4036E574806AF96C /* InfoPlist.strings in Resources */,
+				E3FEEE26A2B4067BEB96EAF4 /* com.tentacle.host.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0C04440528E01EF36C8E2D75 /* Bundle native host helpers */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle native host helpers";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/scripts/host-build.sh\" \"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Helpers\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0C340E1824E2F25AE8C1C06F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8648978692C5B8363BF77FEA /* AgentSessionHistoryViewController.swift in Sources */,
+				52D6D27E2B7C8F5CBB3AE409 /* AppAppearanceManager.swift in Sources */,
+				93DDAC0D5ECF3627839AA8B9 /* AppDelegate.swift in Sources */,
+				D4FB2F964E24B10C7551CDC0 /* AttentionInboxViewController.swift in Sources */,
+				EBA4C14CE28FDD7C71095EBE /* ConnectionFormViewController.swift in Sources */,
+				2D4AEBD55217FC62533A28A8 /* ConnectionsViewController.swift in Sources */,
+				BE118E0BA0E052580F2AFEC9 /* DeviceDirectoryViewController.swift in Sources */,
+				2CDADC38A9CCC135F9BDBFE5 /* NewSessionSheetViewController.swift in Sources */,
+				768A813311ECBACFC209F0E5 /* PlaybookLaunchViewController.swift in Sources */,
+				AD4A2D0B79650837A67F3BF0 /* QRScannerCardView.swift in Sources */,
+				5CE27872F5ED349BA7737445 /* RelayHandoffViewController.swift in Sources */,
+				1879E25C96CF41423E41D19F /* RemoteTerminalViewController.swift in Sources */,
+				6C868425B1B8722DF5EF8903 /* SceneDelegate.swift in Sources */,
+				C28D77319AFAC0662A80B108 /* TerminalConnectionBannerView.swift in Sources */,
+				00BC8DEF5EE688FE9D9134C7 /* TerminalDiffViewerViewController.swift in Sources */,
+				01CAC03B87CAF096C53934E0 /* TerminalHostFilePreviewViewController.swift in Sources */,
+				B05E9107740CFEC0BD4CD7FD /* TerminalInputAccessoryView.swift in Sources */,
+				2AD2A6BB2761B19A9E5C2225 /* TerminalOutputPreviewListViewController.swift in Sources */,
+				9C9405E5FEF51CD466F4DF68 /* TerminalOutputSelectionViewController.swift in Sources */,
+				29DED6C7DD207598B7B79CBA /* TerminalPreviewPresenter.swift in Sources */,
+				468883458984312EDC3F1FD2 /* TerminalRemoteImagePreviewViewController.swift in Sources */,
+				6A488DFF5D59B26B9448D88B /* TerminalSessionHistoryViewController.swift in Sources */,
+				7B65E5B32AC311D62F5F69C4 /* WorkspaceSplitViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1C49D7CFFAB0C8BDD69E2393 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				61246A431E907D573E2384E6 /* AgentSessionHistoryView.swift in Sources */,
+				90AD87F020B218C94EB55267 /* AppSettingsView.swift in Sources */,
+				9E72638797568597D6D00539 /* AttentionInboxPopover.swift in Sources */,
+				1BAEC77D828884A10341318E /* DeviceDirectoryScreen.swift in Sources */,
+				3BEF758068A63433B9963D96 /* DiffInlineReviewSheet.swift in Sources */,
+				D77502134504B87392C42F29 /* DirectConnectionView.swift in Sources */,
+				E42B7C330707C90C507DE4B3 /* ExternalEditorLauncher.swift in Sources */,
+				1608D9A1682C6C8650EF58A9 /* HostConnectionsView.swift in Sources */,
+				19CD2A1C977631FD1FD11D6D /* HostManager.swift in Sources */,
+				D8930D3351D4CDD252F25F72 /* HostSettingsView.swift in Sources */,
+				6DF29841677BFEE00F0E8047 /* OrchestrationPillBar.swift in Sources */,
+				FB1DD0B74B5A6AFDC6AE9A5C /* PlaybookLauncherSheet.swift in Sources */,
+				811DE2E6035547D31D16EA52 /* RelayBannerView.swift in Sources */,
+				5250573A0A90872E82F6CB29 /* RelayHandoffSheet.swift in Sources */,
+				07C9D860B4933051389907A2 /* RunInspectorDrawer.swift in Sources */,
+				AE68E7DAA48C1267FDBB61F2 /* ScreenSharingCredentialsVault.swift in Sources */,
+				D1085F0C32CAEC3494378684 /* ScrollbarAppearance.swift in Sources */,
+				8FD7F12B283AEB323195C018 /* SystemScreenSharingBridge.swift in Sources */,
+				5F9F14BA7DC0DE6236978AE9 /* TentacleApp.swift in Sources */,
+				046EF505F9262EDCA972C955 /* TerminalOutputPreviewListView.swift in Sources */,
+				BED084C507AC07539461220D /* TerminalPreviewViews.swift in Sources */,
+				7E54E4CCCDAE0A12E7EA656F /* WorkspaceSidebar.swift in Sources */,
+				29F6049DD81691149B4D7678 /* WorkspaceTerminalStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		2FE0AEAF081C2FD407BD6E95 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				0CA7E7FE35313751F7967900 /* Base */,
+				F3E3D573D973DBA4BF9A0B4C /* de */,
+				D157BFB60EBDCD5EE5444DAD /* en */,
+				16489C9D6108B8C75DE1B5F6 /* es */,
+				4FD7F9BE2B25DDB6F011F685 /* fr */,
+				CEFD92CB16A42C7D0A0A930D /* ja */,
+				7CE94BAF87F401AF956D48A1 /* ko */,
+				33361B2976A60AE35C517C7B /* pt-BR */,
+				818118153FE2E3F90922C0C3 /* zh-Hans */,
+				46F10C269067B1D87029AE5C /* zh-Hant */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		D6F696A0A809365F7C0C34D3 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B16686F6B3C01A61F05C50C3 /* de */,
+				ED418AA68491098F03EF595E /* en */,
+				9BBE45F9640AE04E8B487586 /* es */,
+				7B26A09940BE184403879073 /* fr */,
+				CCF831F09BDC04CD82513AD1 /* ja */,
+				2AAFE72428D47590F9963D98 /* ko */,
+				0829664E856B90E9B5A3F9DC /* pt-BR */,
+				A4A1925756D91D0B07E5237A /* zh-Hans */,
+				5251158EF25F7827EFCDEEA7 /* zh-Hant */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		E690F8008AAD148BECC1FC6C /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				03B526A598525061B7152E49 /* de */,
+				AC21009E7D21CFEB24B6D4B9 /* en */,
+				F06D69F15F8CA46F9C9BA093 /* es */,
+				DBB0C783F44DA2387748ACC1 /* fr */,
+				634853D1535D9B37DCDF997C /* ja */,
+				07E800957172E6605E24B6A2 /* ko */,
+				B028E6AD100B7755BCD5A395 /* pt-BR */,
+				02C7577269A4AE534B550917 /* zh-Hans */,
+				FF8A0875DD9C5E22AC757B52 /* zh-Hant */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		27483AEFA0D944B0897B1300 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = "$(TENTACLE_CODE_SIGN_STYLE)";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TENTACLE_CODE_SIGN_IDENTITY = "Apple Development";
+				TENTACLE_CODE_SIGN_STYLE = Automatic;
+			};
+			name = Debug;
+		};
+		32D7E12721D62739A2586939 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = "$(TENTACLE_CODE_SIGN_STYLE)";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TENTACLE_CODE_SIGN_IDENTITY = "Apple Development";
+				TENTACLE_CODE_SIGN_STYLE = Automatic;
+			};
+			name = Release;
+		};
+		A10EF317ADCE3307CBDF9319 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F742F74483EE2CE3C705AE91 /* Tentacle-iOS.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconTitanium AppIconLiquidGlass AppIconIndieCraft AppIconForestSignal";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_IDENTITY = "$(TENTACLE_CODE_SIGN_IDENTITY)";
+				INFOPLIST_FILE = Apps/Tentacle.iOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tentacle;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TENTACLE_BUNDLE_ID)";
+				PRODUCT_NAME = Tentacle;
+				PROVISIONING_PROFILE_SPECIFIER = "$(TENTACLE_IOS_PROFILE)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C74AF41C5E7056D486F01F03 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F742F74483EE2CE3C705AE91 /* Tentacle-iOS.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconTitanium AppIconLiquidGlass AppIconIndieCraft AppIconForestSignal";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_IDENTITY = "$(TENTACLE_CODE_SIGN_IDENTITY)";
+				INFOPLIST_FILE = Apps/Tentacle.iOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tentacle;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TENTACLE_BUNDLE_ID)";
+				PRODUCT_NAME = Tentacle;
+				PROVISIONING_PROFILE_SPECIFIER = "$(TENTACLE_IOS_PROFILE)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D677FE97FA7EA4EC6F066313 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F83DA9BFD4F731239C7DB088 /* Tentacle-macOS.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "$(TENTACLE_CODE_SIGN_IDENTITY)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Apps/Tentacle.macOS/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CODE_SIGN_FLAGS = "$(TENTACLE_CODE_SIGN_FLAGS)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TENTACLE_BUNDLE_ID)";
+				PRODUCT_NAME = Tentacle;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DF08D704512640DDF499B79A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F83DA9BFD4F731239C7DB088 /* Tentacle-macOS.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "$(TENTACLE_CODE_SIGN_IDENTITY)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Apps/Tentacle.macOS/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CODE_SIGN_FLAGS = "$(TENTACLE_CODE_SIGN_FLAGS)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TENTACLE_BUNDLE_ID)";
+				PRODUCT_NAME = Tentacle;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A3D50E149E7269CA72A77E4 /* Build configuration list for PBXProject "Tentacle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				27483AEFA0D944B0897B1300 /* Debug */,
+				32D7E12721D62739A2586939 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1A53F9F7E83F8AB305C82339 /* Build configuration list for PBXNativeTarget "Tentacle-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D677FE97FA7EA4EC6F066313 /* Debug */,
+				DF08D704512640DDF499B79A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FD89E35FCC26B931FDB719FF /* Build configuration list for PBXNativeTarget "Tentacle-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10EF317ADCE3307CBDF9319 /* Debug */,
+				C74AF41C5E7056D486F01F03 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C6A29464A272BFD745064F30 /* XCLocalSwiftPackageReference "Packages/TentacleModules" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/TentacleModules;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0122A597C4118A99802D6678 /* TentacleKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TentacleKit;
+		};
+		1ABCAB4B9ED929607684A17D /* MultiPlatformKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MultiPlatformKit;
+		};
+		32CC4B04B07AB7CF6BD1E834 /* TerminalUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TerminalUI;
+		};
+		95ED1B9AC8702A45CDE33B84 /* TentacleKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TentacleKit;
+		};
+		997984D14A545F8EB249A230 /* MultiPlatformKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MultiPlatformKit;
+		};
+		9FFF179DDE618F869500D3D7 /* TerminalUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TerminalUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E96EF2D773B513411524AC92 /* Project object */;
+}

@@ -1,0 +1,8 @@
+// macOS 版本号。
+// MARKETING_VERSION 为对外展示版本；CURRENT_PROJECT_VERSION 为构建号。
+// `fastlane mac release` 在 DMG 公证并校验成功后会把实际使用的版本与构建号写回本文件。
+MARKETING_VERSION = 0.3.0
+CURRENT_PROJECT_VERSION = 1
+
+TENTACLE_BUNDLE_ID = cn.charsdavy.tentacle
+#include? "Local.xcconfig"

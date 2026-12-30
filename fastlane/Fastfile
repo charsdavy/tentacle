@@ -1,0 +1,288 @@
+require "json"
+require "digest"
+require "fileutils"
+require "tmpdir"
+require_relative "lib/release_config"
+require_relative "lib/ios_profile"
+
+skip_docs
+default_platform(:ios)
+
+def release_config(platform, channel, options, increment_build: false, timestamp_build: false)
+  config = TentacleRelease::Config.new(platform, channel, options, increment_build: increment_build,
+                                       timestamp_build: timestamp_build)
+  UI.message(JSON.pretty_generate(config.summary))
+  config
+rescue ArgumentError => error
+  UI.user_error!(error.message)
+end
+
+def required_env(name)
+  value = ENV[name]
+  UI.user_error!("Set #{name} in fastlane/.env or your environment") if value.to_s.strip.empty?
+  value
+end
+
+def release_team
+  required_env("APPLE_TEAM_ID")
+end
+
+def release_bundle_id
+  id = required_env("TENTACLE_BUNDLE_ID")
+  UI.user_error!("Invalid TENTACLE_BUNDLE_ID") unless id.match?(/\A[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+\z/)
+  id
+end
+
+def asc_credentials
+  # Blank API-key placeholders are allowed when using Apple ID + app password.
+  return nil unless %w[ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_FILE].any? { |key| !ENV[key].to_s.strip.empty? }
+
+  path = File.expand_path(required_env("ASC_KEY_FILE"), TentacleRelease::ROOT)
+  UI.user_error!("ASC_KEY_FILE does not exist: #{path}") unless File.file?(path)
+  { key_id: required_env("ASC_KEY_ID"), issuer_id: required_env("ASC_ISSUER_ID"), key_filepath: path }
+end
+
+def ios_apple_upload_options
+  username = required_env("FASTLANE_USER")
+  required_env("FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD")
+  app_id = ENV["IOS_APP_STORE_ID"].to_s.strip
+  unless app_id.match?(/\A[1-9]\d*\z/)
+    UI.user_error!("Set IOS_APP_STORE_ID to the numeric Apple ID in App Store Connect > App Information (not your email or Bundle ID)")
+  end
+  options = { username: username, apple_id: app_id }
+  provider = ENV["ASC_PROVIDER_PUBLIC_ID"].to_s.strip
+  options[:provider_public_id] = provider unless provider.empty?
+  options
+end
+
+def ensure_tailscale_kit!(platform, arch: nil)
+  script = File.join(TentacleRelease::ROOT, "scripts", "tailscale-kit-build.sh")
+  args = [script, "--platforms", "all"]
+  args += ["--mac-arch", arch] if platform == :mac && arch
+  sh(*args)
+end
+
+# Xcode's IPA export runs /usr/bin/rsync, which then re-executes `rsync` from PATH
+# as its local server. Homebrew rsync 3.x rejects Apple's -E flag and the export
+# stops at "Copy failed".
+def prefer_system_rsync!
+  system_rsync = "/usr/bin/rsync"
+  return unless File.executable?(system_rsync)
+
+  shadowed = ENV.fetch("PATH", "").split(":").any? do |dir|
+    next false if dir.empty? || dir == "/usr/bin"
+
+    File.executable?(File.join(dir, "rsync"))
+  end
+  return unless shadowed
+
+  dir = File.join(TentacleRelease::ROOT, ".build", "rsync-path")
+  FileUtils.mkdir_p(dir)
+  FileUtils.ln_sf(system_rsync, File.join(dir, "rsync"))
+  ENV["PATH"] = "#{dir}:#{ENV.fetch("PATH", "")}"
+end
+
+def build_options(config, scheme)
+  FileUtils.mkdir_p(config.output_dir)
+  {
+    project: File.join(TentacleRelease::ROOT, "Tentacle.xcodeproj"),
+    scheme: scheme, configuration: "Release", clean: true,
+    output_directory: config.output_dir, output_name: config.name,
+    archive_path: File.join(config.output_dir, "#{config.name}.xcarchive"),
+    derived_data_path: File.join(
+      TentacleRelease::ROOT, ".build", "release-derived",
+      config.platform == :mac ? "#{config.platform}-#{config.arch}" : config.platform.to_s
+    ),
+    buildlog_path: File.join(config.output_dir, "logs"), xcodebuild_formatter: ""
+  }
+end
+
+def ios_signing_options(config, credentials)
+  profile_path = ENV["IOS_PROVISIONING_PROFILE_PATH"]
+  unless profile_path.to_s.strip.empty?
+    profile_path = File.expand_path(profile_path, TentacleRelease::ROOT)
+    UI.user_error!("iOS profile does not exist: #{profile_path}") unless File.file?(profile_path)
+    profile = FastlaneCore::ProvisioningProfile.parse(profile_path)
+    bundle_id = release_bundle_id
+    uuid = TentacleRelease::IOSProfile.validate!(profile, team: release_team, bundle_id: bundle_id)
+    install_provisioning_profile(path: profile_path)
+    UI.message("Using iOS profile: #{profile.fetch('Name')} (#{uuid})")
+    return {
+      skip_profile_detection: true,
+      export_options: { manageAppVersionAndBuildNumber: false, signingStyle: "manual",
+                        signingCertificate: "Apple Distribution", provisioningProfiles: { bundle_id => uuid } },
+      xcargs: config.xcargs("TENTACLE_BUNDLE_ID" => release_bundle_id, "DEVELOPMENT_TEAM" => release_team, "TENTACLE_CODE_SIGN_STYLE" => "Manual",
+                           "TENTACLE_CODE_SIGN_IDENTITY" => "Apple Distribution", "TENTACLE_IOS_PROFILE" => uuid)
+    }
+  end
+
+  provisioning_args = ["-allowProvisioningUpdates"]
+  if credentials
+    provisioning_args += ["-authenticationKeyPath", credentials[:key_filepath],
+                          "-authenticationKeyID", credentials[:key_id],
+                          "-authenticationKeyIssuerID", credentials[:issuer_id]]
+  end
+  {
+    export_options: { manageAppVersionAndBuildNumber: false, signingStyle: "automatic" },
+    xcargs: config.xcargs("TENTACLE_BUNDLE_ID" => release_bundle_id, "DEVELOPMENT_TEAM" => release_team) + " " + provisioning_args.shelljoin,
+    export_xcargs: provisioning_args.shelljoin
+  }
+rescue ArgumentError, KeyError => error
+  UI.user_error!("Invalid iOS provisioning profile: #{error.message}")
+end
+
+platform :ios do
+  desc "Build iOS beta (99.0.0 by default) and optionally upload to TestFlight"
+  lane :beta do |options|
+    package_ios(options.merge(channel: :beta))
+  end
+
+  desc "Build iOS release (build auto-increments), record it in Config/Tentacle-iOS.xcconfig and optionally upload to App Store Connect without submitting for review"
+  lane :release do |options|
+    package_ios(options.merge(channel: :release, increment_build: true))
+  end
+
+  private_lane :package_ios do |options|
+    channel = options.delete(:channel)
+    increment_build = options.delete(:increment_build) == true
+    config = release_config(:ios, channel, options, increment_build: increment_build)
+    next if config.dry_run
+
+    prefer_system_rsync!
+    credentials = asc_credentials if config.upload
+    api_key = app_store_connect_api_key(**credentials) if credentials
+    apple_upload = ios_apple_upload_options if config.upload && !credentials
+    signing = ios_signing_options(config, credentials)
+    ensure_tailscale_kit!(:ios)
+    ipa = build_app(**build_options(config, "Tentacle-iOS").merge(
+      destination: "generic/platform=iOS",
+      export_method: "app-store",
+      export_team_id: release_team
+    ).merge(signing))
+    config.persist_versions!
+    if config.upload
+      if apple_upload
+        # Binary-only upload works for both TestFlight and a release build.
+        # Supplying apple_id and skipping processing avoids a web login / 2FA.
+        upload_to_testflight(**apple_upload, ipa: ipa, skip_waiting_for_build_processing: true,
+                            skip_submission: true)
+      elsif channel == :beta
+        upload_to_testflight(api_key: api_key, ipa: ipa, skip_waiting_for_build_processing: true)
+      else
+        upload_to_app_store(api_key: api_key, ipa: ipa, app_version: config.version,
+                            skip_metadata: true, skip_screenshots: true,
+                            submit_for_review: false, automatic_release: false,
+                            run_precheck_before_submit: false, force: true)
+      end
+    end
+    UI.success("iOS artifact: #{ipa}")
+  end
+end
+
+platform :mac do
+  desc "Build a verified installer (arch: arm64 | x86_64 | universal | arm64+x86_64) with a Beijing-time build number and place it on the Desktop"
+  lane :desktop do |options|
+    dmg = package_mac(options.merge(upload: false, _increment_build: false, _timestamp_build: true))
+    next if options[:dry_run].to_s == "true"
+
+    desktop = File.join(Dir.home, "Desktop")
+    Dir.mktmpdir(".tentacle-", desktop) do |staging|
+      copy = File.join(staging, File.basename(dmg))
+      FileUtils.cp(dmg, copy)
+      UI.user_error!("Desktop copy differs from verified DMG") unless FileUtils.compare_file(dmg, copy)
+      File.rename(copy, File.join(desktop, File.basename(dmg)))
+    end
+    UI.success("Desktop installer: #{File.join(desktop, File.basename(dmg))}")
+  end
+
+  desc "Build, notarize and verify the Finder installer (build auto-increments; arch: arm64 | x86_64 | universal | arm64+x86_64)"
+  lane :release do |options|
+    package_mac(options.merge(_increment_build: true, _timestamp_build: false))
+  end
+
+  private_lane :package_mac do |options|
+    increment_build = options.delete(:_increment_build) == true
+    timestamp_build = options.delete(:_timestamp_build) == true
+    config = release_config(:mac, :release, options, increment_build: increment_build,
+                            timestamp_build: timestamp_build)
+    next if config.dry_run
+
+    prefer_system_rsync!
+    identity = required_env("MAC_SIGNING_IDENTITY")
+    UI.user_error!("MAC_SIGNING_IDENTITY must be a Developer ID Application identity") unless identity.start_with?("Developer ID Application:")
+    notary_profile = required_env("NOTARY_KEYCHAIN_PROFILE")
+    if config.upload
+      repository = required_env("GITHUB_RELEASE_REPOSITORY")
+      UI.user_error!("GITHUB_RELEASE_REPOSITORY must be owner/repo") unless repository.match?(/\A[\w.-]+\/[\w.-]+\z/)
+      token = required_env("GITHUB_TOKEN")
+      ensure_git_status_clean
+      commit = ENV["GITHUB_RELEASE_TARGET"].to_s.strip
+      commit = sh("git", "-C", TentacleRelease::ROOT, "rev-parse", "HEAD").strip if commit.empty?
+    end
+
+    # Archive directly with Developer ID. skip_package_pkg returns the signed .app;
+    # no Installer certificate or App Store provisioning is involved.
+    ensure_tailscale_kit!(:mac, arch: config.arch)
+    app = build_mac_app(**build_options(config, "Tentacle-macOS").merge(
+      destination: "generic/platform=macOS", skip_package_pkg: true,
+      xcargs: config.xcargs(
+        "TENTACLE_BUNDLE_ID" => release_bundle_id, "DEVELOPMENT_TEAM" => release_team, "TENTACLE_CODE_SIGN_STYLE" => "Manual",
+        "TENTACLE_CODE_SIGN_IDENTITY" => identity, "ENABLE_HARDENED_RUNTIME" => "YES",
+        "TENTACLE_CODE_SIGN_FLAGS" => "--timestamp", "ARCHS" => config.xcode_archs,
+        "ONLY_ACTIVE_ARCH" => "NO"
+      )
+    ))
+    UI.user_error!("Missing built app: #{app}") unless app && File.directory?(app)
+    %w[tentacle-host tentacle-pty-host tentacle-power].each do |helper|
+      path = File.join(app, "Contents", "Helpers", helper)
+      sh("/usr/bin/codesign", "--verify", "--strict", "--verbose=2", path)
+    end
+    sh("/usr/bin/codesign", "--verify", "--deep", "--strict", "--verbose=2", app)
+
+    root = TentacleRelease::ROOT
+    venv = File.join(root, ".build", "dmg-tools")
+    python = File.join(venv, "bin", "python")
+    sh("python3", "-m", "venv", venv) unless File.executable?(python)
+    sh(python, "-m", "pip", "install", "--disable-pip-version-check", "-r", File.join(root, "Design/DMG/requirements.txt"))
+    layout = File.join(root, "scripts/mac-dmg.py")
+    dmg = File.join(config.output_dir, "#{config.name}.dmg")
+    Dir.mktmpdir(".notarizing-", config.output_dir) do |staging|
+      candidate = File.join(staging, File.basename(dmg))
+      sh(python, layout, "create", app, candidate)
+      sh("/usr/bin/codesign", "--sign", identity, "--timestamp", "--identifier", "#{release_bundle_id}.dmg", candidate)
+      sh("/usr/bin/codesign", "--verify", "--strict", candidate)
+      result = sh("xcrun", "notarytool", "submit", candidate, "--keychain-profile", notary_profile,
+                  "--wait", "--timeout", "30m", "--output-format", "json")
+      File.write(File.join(config.output_dir, "notarization.json"), result)
+      UI.user_error!("DMG notarization failed; inspect notarization.json and the Apple notary log") unless JSON.parse(result)["status"] == "Accepted"
+      sh("xcrun", "stapler", "staple", candidate)
+      sh("xcrun", "stapler", "validate", candidate)
+      sh(python, layout, "verify", candidate, config.build, "--bundle-id", release_bundle_id, "--arch", config.arch)
+      File.rename(candidate, dmg)
+    end
+    checksum = "#{dmg}.sha256"
+    File.write(checksum, "#{Digest::SHA256.file(dmg).hexdigest}  #{File.basename(dmg)}\n")
+    config.persist_versions!
+
+    if config.upload
+      changelog_path = File.join(TentacleRelease::ROOT, "CHANGELOG.macOS.md")
+      changelog = File.file?(changelog_path) ? "\n\n#{File.read(changelog_path)}" : ""
+      notes = "Tentacle #{config.version} (#{config.build}) — macOS 15+, #{config.arch_label}\n\n" \
+              "打开 DMG，将 Tentacle 拖到右侧 Applications。已完成 Developer ID 签名和 Apple 公证。\n\n" \
+              "Source commit: #{sh('git', '-C', TentacleRelease::ROOT, 'rev-parse', 'HEAD').strip}#{changelog}"
+      # Keep incomplete uploads out of the public download page.
+      release = set_github_release(repository_name: repository, api_bearer: token,
+                                   tag_name: config.tag, name: "Tentacle #{config.version} (#{config.build}) · #{config.arch}",
+                                   commitish: commit, description: notes, is_draft: true,
+                                   upload_assets: [dmg, checksum])
+      UI.user_error!("Release already exists; use a new build or remove the incomplete draft before retrying") unless release
+      github_api(api_bearer: token, http_method: "PATCH",
+                 path: "repos/#{repository}/releases/#{release.fetch('id')}",
+                 body: { draft: false },
+                 error_handlers: { '*' => proc { |response| UI.user_error!("GitHub publish failed (HTTP #{response[:status]}); the release remains a draft") } })
+      UI.success("Download: #{release.fetch('html_url')}")
+    end
+    UI.success("Mac artifact: #{dmg}")
+    dmg
+  end
+end
