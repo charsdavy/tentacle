@@ -1,6 +1,6 @@
 # Tentacle
 
-[English](README.md) · [简体中文](README.zh-Hans.md) · **日本語**
+[English](README.md) · [简体中文](README.zh-Hans.md) · **日本語**  |  [Telegram](https://t.me/takosoftware)
 
 Mac でコーディングエージェントを起動し、外出先で iPhone から進捗を確認して、別の Mac で同じターミナルの操作を再開できます。**コマンドはホストの Mac 上で実行される**ため、クライアントの接続が切れても処理は続きます。Mac 1 台でローカルターミナルとしても使えます。
 

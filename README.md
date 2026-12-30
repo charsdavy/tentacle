@@ -1,6 +1,6 @@
 # Tentacle
 
-**English** · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md)
+**English** · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md)  |  [Telegram](https://t.me/takosoftware)
 
 Start a coding agent on your Mac, check its progress on your iPhone, and pick up the same terminal on another Mac. **Commands run on the host Mac** and keep running when a client disconnects. You can also work entirely on one Mac.
 

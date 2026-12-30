@@ -1,6 +1,6 @@
 # Tentacle
 
-[English](README.md) · **简体中文** · [日本語](README.ja.md)
+[English](README.md) · **简体中文** · [日本語](README.ja.md)  |  [Telegram](https://t.me/takosoftware)
 
 在 Mac 上启动编程 Agent，出门后用 iPhone 查看进度，再从另一台 Mac 接手同一个终端。**命令始终在主机 Mac 上运行**，客户端断开后任务仍会继续。你也可以只在一台 Mac 上使用本机终端。
 
