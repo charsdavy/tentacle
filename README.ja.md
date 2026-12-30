@@ -4,6 +4,10 @@
 
 Mac でコーディングエージェントを起動し、外出先で iPhone から進捗を確認して、別の Mac で同じターミナルの操作を再開できます。**コマンドはホストの Mac 上で実行される**ため、クライアントの接続が切れても処理は続きます。Mac 1 台でローカルターミナルとしても使えます。
 
+**[Mac 版 Tentacle 0.3.0 をダウンロード](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg)** · Apple シリコン搭載 Mac · macOS 15 以降 · [SHA-256](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg.sha256)
+
+署名済みで Apple の公証を受けた DMG を開き、Tentacle を「アプリケーション」にドラッグします。
+
 ![macOS で Codex、Claude Code、Gemini CLI のタブを開き、Swift のテスト結果を確認している画面](docs/images/macos.png)
 
 ## iPhone と iPad で使う
@@ -16,7 +20,7 @@ Mac でコーディングエージェントを起動し、外出先で iPhone �
   <img src="docs/images/ios-diff.png" width="31%" alt="ファイルごとの変更を確認できるコード差分画面">
 </p>
 
-## ビルドと起動
+## ソースからビルドする
 
 macOS 15 以降、iOS および iPadOS 17 以降に対応しています。ソースからビルドするには、Mac に Xcode 26 以降、Swift 6.2 以降、Go 1.27.5 以降、make、curl、ripgrep を用意します。初回は Xcode でプロジェクトを開く前に、内蔵の Tailscale フレームワークをビルドしてください。
 
@@ -28,8 +32,6 @@ open Tentacle.xcodeproj
 ```
 
 スキームは `Tentacle-macOS` または `Tentacle-iOS` を選びます。macOS とシミュレータで使えるアドホック署名のコマンドは[ビルドガイド](docs/development.ja.md)にあります。実機で開発する場合は `Config/Local.xcconfig.example` を `Config/Local.xcconfig` にコピーし、自分の Team と Bundle ID を設定します。製品版を使用中の Mac では、ホストの保存データが混在しないよう、テスト用の macOS ユーザを別に用意してください。
-
-お使いの Mac に対応する署名済み DMG がある場合は、開いて Tentacle を「アプリケーション」にドラッグします。
 
 ## 最初のターミナルを開く
 

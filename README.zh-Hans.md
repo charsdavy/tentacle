@@ -4,6 +4,10 @@
 
 在 Mac 上启动编程 Agent，出门后用 iPhone 查看进度，再从另一台 Mac 接手同一个终端。**命令始终在主机 Mac 上运行**，客户端断开后任务仍会继续。你也可以只在一台 Mac 上使用本机终端。
 
+**[下载 Mac 版 Tentacle 0.3.0](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg)** · Apple 芯片 · macOS 15 或更高版本 · [SHA-256](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg.sha256)
+
+安装包已签名并通过 Apple 公证。打开 DMG，将 Tentacle 拖入「应用程序」即可。
+
 ![macOS 工作台上的 Codex、Claude Code 和 Gemini CLI 标签页，以及 Swift 测试结果](docs/images/macos.png)
 
 ## 在 iPhone 和 iPad 上使用
@@ -16,7 +20,7 @@
   <img src="docs/images/ios-diff.png" width="31%" alt="在原生代码差异视图中查看文件变更">
 </p>
 
-## 构建与运行
+## 从源码构建
 
 Tentacle 支持 macOS 15 及以上版本、iOS 和 iPadOS 17 及以上版本。在 Mac 上准备 Xcode 26 或更新版本、Swift 6.2+、Go 1.27.5+、make、curl 和 ripgrep。首次打开工程前先构建内置 Tailscale 框架。
 
@@ -28,8 +32,6 @@ open Tentacle.xcodeproj
 ```
 
 选择 `Tentacle-macOS` 或 `Tentacle-iOS` 方案。[构建指南](docs/development.zh-Hans.md)提供 macOS 和模拟器的本地签名命令。真机开发时，将 `Config/Local.xcconfig.example` 复制为 `Config/Local.xcconfig`，填写自己的 Team 和 Bundle ID。已安装正式版的 Mac 建议使用独立测试用户，避免共用主机状态。
-
-如果已有适配 Mac 架构的签名 DMG，打开后将 Tentacle 拖入「应用程序」即可安装。
 
 ## 打开第一个终端
 

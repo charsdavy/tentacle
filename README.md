@@ -4,6 +4,10 @@
 
 Start a coding agent on your Mac, check its progress on your iPhone, and pick up the same terminal on another Mac. **Commands run on the host Mac** and keep running when a client disconnects. You can also work entirely on one Mac.
 
+**[Download Tentacle 0.3.0 for Mac](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg)** · Apple silicon · macOS 15 or later · [SHA-256](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg.sha256)
+
+Open the signed and notarized DMG and drag Tentacle into Applications.
+
 ![Tentacle on macOS with Codex, Claude Code and Gemini CLI tabs and a Swift test run](docs/images/macos.png)
 
 ## On iPhone and iPad
@@ -16,7 +20,7 @@ Find a session by project or branch, review changes, and send input with termina
   <img src="docs/images/ios-diff.png" width="31%" alt="Reviewing file changes in the native code diff view">
 </p>
 
-## Build and run
+## Build from source
 
 Tentacle requires macOS 15+ or iOS/iPadOS 17+. To build from source, install Xcode 26+ with Swift 6.2+, Go 1.27.5+, make, curl and ripgrep on a Mac. Build the embedded Tailscale framework before opening Xcode.
 
@@ -28,8 +32,6 @@ open Tentacle.xcodeproj
 ```
 
 Select `Tentacle-macOS` or `Tentacle-iOS`. The [build guide](docs/development.md) includes ad-hoc signing commands for macOS and the simulator. For a physical device, copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and set your team and bundle ID. If you already run Tentacle, use a separate macOS test account to avoid sharing host state.
-
-If you have a signed DMG for your Mac’s architecture, open it and drag Tentacle to Applications.
 
 ## Open your first terminal
 
