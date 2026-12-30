@@ -4,7 +4,7 @@
 
 Start a coding agent on your Mac, check its progress on your iPhone, and pick up the same terminal on another Mac. **Commands run on the host Mac** and keep running when a client disconnects. You can also work entirely on one Mac.
 
-**[Download Tentacle 0.3.0 for Mac](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg)** · Apple silicon · macOS 15 or later · [SHA-256](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg.sha256)
+**[Download Tentacle 0.3.0 for Mac](https://github.com/charsdavy/tentacle/releases/download/macOS-v0.3.0-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg)** · Apple silicon · macOS 15 or later · [SHA-256](https://github.com/charsdavy/tentacle/releases/download/macOS-v0.3.0-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg.sha256)
 
 Open the signed and notarized DMG and drag Tentacle into Applications.
 

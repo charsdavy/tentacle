@@ -168,7 +168,7 @@ class ReleaseConfigTest < Minitest::Test
       configs = %w[arm64 x86_64 universal].map do |arch|
         TentacleRelease::Config.new(:mac, :release, { build: "42", arch: arch }, versions: versions)
       end
-      assert_equal 3, configs.map(&:tag).uniq.length
+      assert_equal %w[macOS-v1.0.0-arm64 macOS-v1.0.0-x86_64 macOS-v1.0.0-universal], configs.map(&:tag)
       assert_equal 3, configs.map(&:output_dir).uniq.length
       assert_equal ["arm64", "x86_64", "arm64 x86_64"], configs.map(&:xcode_archs)
     end

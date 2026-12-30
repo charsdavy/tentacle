@@ -87,7 +87,7 @@ module TentacleRelease
     end
 
     def tag
-      "mac-v#{version}-#{build}-#{arch}"
+      "macOS-v#{version}-#{arch}"
     end
 
     def xcargs(settings = {})

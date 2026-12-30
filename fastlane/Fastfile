@@ -275,7 +275,7 @@ platform :mac do
                                    tag_name: config.tag, name: "Tentacle #{config.version} (#{config.build}) · #{config.arch}",
                                    commitish: commit, description: notes, is_draft: true,
                                    upload_assets: [dmg, checksum])
-      UI.user_error!("Release already exists; use a new build or remove the incomplete draft before retrying") unless release
+      UI.user_error!("Release #{config.tag} already exists. Use a new version or remove the incomplete draft before retrying.") unless release
       github_api(api_bearer: token, http_method: "PATCH",
                  path: "repos/#{repository}/releases/#{release.fetch('id')}",
                  body: { draft: false },

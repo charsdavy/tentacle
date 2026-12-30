@@ -4,7 +4,7 @@
 
 在 Mac 上启动编程 Agent，出门后用 iPhone 查看进度，再从另一台 Mac 接手同一个终端。**命令始终在主机 Mac 上运行**，客户端断开后任务仍会继续。你也可以只在一台 Mac 上使用本机终端。
 
-**[下载 Mac 版 Tentacle 0.3.0](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg)** · Apple 芯片 · macOS 15 或更高版本 · [SHA-256](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg.sha256)
+**[下载 Mac 版 Tentacle 0.3.0](https://github.com/charsdavy/tentacle/releases/download/macOS-v0.3.0-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg)** · Apple 芯片 · macOS 15 或更高版本 · [SHA-256](https://github.com/charsdavy/tentacle/releases/download/macOS-v0.3.0-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg.sha256)
 
 安装包已签名并通过 Apple 公证。打开 DMG，将 Tentacle 拖入「应用程序」即可。
 

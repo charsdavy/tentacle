@@ -4,7 +4,7 @@
 
 Mac でコーディングエージェントを起動し、外出先で iPhone から進捗を確認して、別の Mac で同じターミナルの操作を再開できます。**コマンドはホストの Mac 上で実行される**ため、クライアントの接続が切れても処理は続きます。Mac 1 台でローカルターミナルとしても使えます。
 
-**[Mac 版 Tentacle 0.3.0 をダウンロード](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg)** · Apple シリコン搭載 Mac · macOS 15 以降 · [SHA-256](https://github.com/charsdavy/tentacle/releases/download/mac-v0.3.0-2612281820-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg.sha256)
+**[Mac 版 Tentacle 0.3.0 をダウンロード](https://github.com/charsdavy/tentacle/releases/download/macOS-v0.3.0-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg)** · Apple シリコン搭載 Mac · macOS 15 以降 · [SHA-256](https://github.com/charsdavy/tentacle/releases/download/macOS-v0.3.0-arm64/Tentacle-mac-release-0.3.0-2612281820-arm64.dmg.sha256)
 
 署名済みで Apple の公証を受けた DMG を開き、Tentacle を「アプリケーション」にドラッグします。
 
