@@ -1,10 +1,12 @@
 # Tentacle local SwiftTerm patch
 
-Base: SwiftTerm 1.99.4 (source archive identity is recorded in the root THIRD_PARTY.md).
+**English** · [简体中文](TENTACLE_PATCHES.zh-Hans.md) · [日本語](TENTACLE_PATCHES.ja.md)  |  [Project home](../../README.md)
+
+Base: SwiftTerm 1.99.4 (source archive identity is recorded in the [third-party notices](../../THIRD_PARTY.md)).
 
 ## Preserve terminal response provenance
 
-Tentacle attaches a read-only tmux client PTY and injects user input separately into the tmux session. SwiftTerm previously delivered both parser-generated terminal responses and keyboard/paste bytes through the same delegate callback. Forwarding an OSC color response as ordinary input caused `rgb:` fragments to appear in the user's shell.
+Tentacle routes terminal protocol replies separately from user input, including for read-only viewers. SwiftTerm previously delivered both parser-generated terminal responses and keyboard/paste bytes through the same delegate callback. Forwarding an OSC color response as ordinary input caused `rgb:` fragments to appear in the user's shell.
 
 Changes:
 

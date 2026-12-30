@@ -1,24 +1,26 @@
-# 构建与验证
+# Building and testing
 
-使用 Xcode 26 / Swift 6.2 或更新版本。App 最低运行版本仍为 iOS 17.0 / macOS 15.0。工程配置源为 `project.yml`；生成后的 xcodeproj 和 schemes 随源码管理。新增源文件或修改配置后运行 `xcodegen generate`。
+**English** · [简体中文](development.zh-Hans.md) · [日本語](development.ja.md)  |  [Project home](../README.md)
 
-## 首次在新设备准备内置 Tailscale 框架
+Use Xcode 26 and Swift 6.2 or later. The minimum deployment targets are iOS 17.0 and macOS 15.0. Edit `project.yml` for project settings. Run `xcodegen generate` after adding source files or changing settings, then commit the generated project and schemes.
 
-`TailscaleKit.xcframework` 为本地构建产物（位于 Git 忽略目录 `Packages/TentacleModules/.tailscale-kit/`）。在新 Mac 克隆仓库后，打开 Xcode 之前先运行一次：
+## Build the embedded Tailscale framework
+
+On a fresh checkout, run this before opening Xcode. The generated `TailscaleKit.xcframework` lives in the ignored directory `Packages/TentacleModules/.tailscale-kit/`.
 
 ```sh
 scripts/tailscale-kit-build.sh
 ```
 
-两个 Go 服务最低使用 Go 1.27.5。构建 TailscaleKit 时也使用 Host 选定的工具链和同版本的 x/net、x/crypto，版本发生变化时旧缓存会失效。
+Both Go services require Go 1.27.5 or later. TailscaleKit uses the host’s toolchain and versions of x/net and x/crypto. Changing them invalidates the cache.
 
-脚本会固定拉取 `tailscale/libtailscale` 版本、按当前 Mac 架构构建 `macos` + `ios-arm64` + `ios-simulator` 三端框架、对齐最低版本（iOS `17.0` / macOS `15.0`）并自动注入 `PrivacyInfo.xcprivacy`。使用 Fastlane 打包（`ios beta` / `ios release` / `mac release`）时，若缺失对应平台的框架会自动触发该脚本。
+The script checks out a pinned revision of `tailscale/libtailscale`, builds `macos` for the current architecture plus `ios-arm64` and `ios-simulator`, sets the deployment targets and adds `PrivacyInfo.xcprivacy` to each slice. Fastlane runs it when a required framework is missing for `ios beta`, `ios release` or `mac release`.
 
-## 开发签名
+## Development signing
 
-模拟器与本地构建可直接使用下列命令。真机开发时复制 `Config/Local.xcconfig.example` 为 `Config/Local.xcconfig`，填写自己的 Team 与 Bundle ID。不要提交该文件。仅改变 Bundle ID 不能隔离系统服务与主机数据，已有正式版时请使用独立的 macOS 测试用户。详见[独立分发说明](releasing.md)。
+Use the commands below for local builds. For a physical device, copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and fill in your team and bundle ID. Keep this file out of Git. Changing the bundle ID alone leaves system services and host data shared. Use a separate macOS test account if you have the official app installed. See [independent distribution](releasing.md).
 
-## iOS 模拟器
+## iOS Simulator
 
 ```sh
 xcodebuild -project Tentacle.xcodeproj -scheme Tentacle-iOS \
@@ -26,7 +28,7 @@ xcodebuild -project Tentacle.xcodeproj -scheme Tentacle-iOS \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES ARCHS=arm64 build
 ```
 
-运行验证必须保留模拟器 ad-hoc 签名。完全禁用签名虽然可编译，但 Keychain 可能返回 `-34018`，这种产物不能用于完整客户端验证。不要用明文文件替代 Keychain。Intel Mac 请相应调整 ARCHS。
+Keep ad-hoc signing enabled for simulator runs. An unsigned build may compile but fail with Keychain error `-34018`. Keep credentials in Keychain. On an Intel Mac, adjust ARCHS.
 
 ## macOS
 
@@ -37,11 +39,13 @@ xcodebuild -project Tentacle.xcodeproj -scheme Tentacle-macOS \
   CODE_SIGN_STYLE=Manual CODE_SIGN_ENTITLEMENTS='' ARCHS=arm64 build
 ```
 
-上述命令生成本地 ad-hoc 签名运行包，临时清除受限 Apple entitlement 以便无 provisioning profile 时验证 Keychain 和终端。发布和受限系统服务需要真实团队签名与相应的描述文件。macOS 构建脚本要求 Go、C 编译工具、make、curl、rg。`scripts/host-build.sh` 将 Host 和 PtyHost 复制到 `Contents/Helpers` 并签名。支持按 `ARCHS` 构建 `arm64`、`x86_64` 或 `arm64 x86_64`（universal）版本，并自动交叉编译依赖与通过 `lipo` 合并。
+This produces an ad-hoc build with restricted entitlements temporarily cleared so you can test Keychain and terminal behavior without a provisioning profile. Distribution and restricted system services need team signing and the appropriate profiles.
 
-## 本地 Host 与 Tailscale
+Install Go, a C toolchain, make, curl and rg. `scripts/host-build.sh` copies Host and PtyHost to `Contents/Helpers` and signs them. Set `ARCHS` to `arm64`, `x86_64` or `arm64 x86_64` for a universal build. The script cross-compiles dependencies and combines slices with `lipo`.
 
-Mac App 的「Connect → 共享此 Mac」提供启动/停止、网络监听开关、配对邀请、连接申请审批、独立设备撤销与登录启动。也可单独运行：
+## Local Host and Tailscale
+
+Open **Connect → Share This Mac** to start or stop the service, change network listening, invite or approve devices, revoke access or configure startup at login. To start an isolated host directly, replace the state path below with a private absolute path.
 
 ```sh
 scripts/host-build.sh
@@ -49,17 +53,17 @@ scripts/host-build.sh
   --listen 127.0.0.1:8443 --pty-host "$PWD/.build/host/tentacle-pty-host"
 ```
 
-App 中的「登录时启动远程服务」使用 SMAppService 注册捆绑的 LaunchAgent；根据系统提示在后台项目中允许服务。登录启动保留启用时的监听设置，之后从 App 启动受管服务也会保存新的监听选择。此操作只能由用户显式触发，构建和测试不注册默认服务。独立 CLI 可使用 `scripts/host-install-launch-agent.sh --install /absolute/path/to/helpers`，但不要与 App 的系统后台项目同时管理同一 Host。关闭客户端窗口时终端继续运行。
+**Start Remote Service at Login** registers the bundled LaunchAgent using SMAppService. Approve the background item in System Settings if prompted. The service remembers its listening configuration and subsequent changes made when starting it from the app. Registration requires user action. Builds and tests leave the default service unregistered. The standalone alternative is `scripts/host-install-launch-agent.sh --install /absolute/path/to/helpers`. Use one manager per host. Closing a client window leaves the terminal running.
 
-跨网络使用需在两端启用官方 Tailscale，加入同一网络，使用可达的 Tailscale IP / MagicDNS 地址。无需部署帐户服务或配置 OAuth、Sign in with Apple、APNs。Host 可使用自签 TLS 证书，客户端始终固定 DER SHA256 指纹。HTTP 只允许明确的 loopback 开发路径。
+For Tailscale, join the same network from both ends using the embedded or standalone client. Connect using a reachable Tailscale IP or MagicDNS name. No account server, OAuth, Sign in with Apple or APNs configuration is required. The client pins the SHA256 fingerprint of the DER certificate, including self-signed host certificates. HTTP is limited to explicit loopback development paths.
 
-## 签名
+## Distribution signing
 
-macOS Host 以当前用户权限启动 CLI，当前 target 未启用 App Sandbox，按 Developer ID 签名与公证独立分发。真机需正确 Team、App ID 和 provisioning profile；Mac App Store 需要另行设计宿主与沙箱边界。
+Host runs commands as the current macOS user. The Mac target ships outside the App Store with Developer ID signing and notarization. App Sandbox is off. Mac App Store distribution would require a separate sandbox design. Physical devices require the correct team, App ID and provisioning profile.
 
-iOS beta、iOS release 与 macOS GitHub Releases 分发统一使用 Fastlane，见 [打包与发布](releasing.md)。release 成功生成产物后会更新平台版本文件。macOS App 与三个 Helper 均使用 Developer ID 签名和安全时间戳。
+See [packaging and releases](releasing.md) for the iOS beta, iOS release and GitHub release lanes. Release lanes update the platform version file after producing the artifact. The Mac app and all three helpers use Developer ID signatures with secure timestamps.
 
-## 测试
+## Tests
 
 ```sh
 swift test --package-path Packages/TentacleModules
@@ -69,16 +73,14 @@ python3 scripts/test-end-to-end.py
 python3 scripts/test-ssh.py
 ```
 
-Swift 测试覆盖证书 pin / 有效期、重定向拒绝、输入顺序、连接迁移以及配对编解码。Host Go 测试覆盖邀请隔离、批准/拒绝/过期、重放拒绝和独立撤销。
+Swift tests cover certificate pinning and expiry, redirect rejection, input ordering, connection migration and pairing serialization. Host tests cover invitation isolation, approval, rejection, expiry, replay prevention and per-device revocation.
 
-`test-end-to-end.py` 创建临时 Host、证书与真实 PtyHost，验证 Swift 原生配对、TLS、WebSocket 输入输出、输入权接管、尺寸、重连和撤销。不启动帐户服务，不写入默认 Keychain / Host。需要 Python `websocket-client==1.9.0`。`test-ssh.py` 使用临时密钥与私有 sshd 验证 SSH 引导、通道与取消清理。
+`test-end-to-end.py` requires `websocket-client==1.9.0`. It creates a temporary Host and certificate and runs a real PtyHost to exercise Swift pairing, TLS, WebSocket I/O, writer takeover, resizing, reconnection and revocation. It leaves the default Keychain and Host untouched. `test-ssh.py` tests SSH setup, forwarding and cancellation with temporary keys and an isolated sshd.
 
-证书测试 fixture 的有效期为固定日期，测试显式指定验证日期，因此不随运行日期失效。只有公有测试证书随仓库保存，私钥不进入仓库。
+The certificate fixture uses a fixed verification date. Only its public certificate is checked in. In DEBUG builds, set `TENTACLE_UI_TEST_HOST_STATE` to an absolute directory for a manually started test host. The system assigns a port. The client reads `baseURL` from `runtime.json` in that directory. Login service registration is disabled in this mode.
 
-DEBUG 构建设置 `TENTACLE_UI_TEST_HOST_STATE` 为绝对路径后，手动启动的测试宿主使用该状态目录并由系统分配端口。测试客户端从目录中的 `runtime.json` 读取本次启动的 `baseURL`。此模式禁止安装登录服务。
+Separately verify signing, notarization, SMAppService approval, startup after login, physical devices on iOS 17 and macOS 15, remote network changes and performance under load. Review app icons, licenses and store materials before distribution.
 
-编译、fixture 和本机集成测试不代表已验证签名公证、SMAppService 系统批准和重新登录启动、iOS 17 / macOS 15 实机、跨公网网络切换或性能负载。发布前还需 App 图标、完整签名、许可审核与商店资料。
+## Input echo baseline
 
-## 输入回显基线
-
-在 Services/Host 执行 `go test -run '^TestTerminalEchoBaseline$' -count=1 -v`。使用临时证书、独立 PTY 和两个顺序接管的本地 WebSocket 客户端，每种设备参数预热一次后采集 40 次往返。计时从发送输入到收到匹配输出，不包含真实设备网络、输入法或屏幕渲染。双端实机验收还需分别记录按键至绘制、预热切换、四窗格持续输出与断网重连的 P95。
+In Services/Host, run `go test -run '^TestTerminalEchoBaseline$' -count=1 -v`. The test uses a temporary certificate, a dedicated PTY and two local WebSocket clients taking turns as writer. Each device profile gets one warm-up and 40 measured round trips from sending input to receiving matching output. It excludes device networking, input methods and rendering. On real devices, also measure P95 for key-to-paint latency, warm switching, sustained four-pane output and reconnecting after a network interruption.

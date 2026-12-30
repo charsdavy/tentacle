@@ -27,7 +27,7 @@ scripts/tailscale-kit-build.sh
 open Tentacle.xcodeproj
 ```
 
-スキームは `Tentacle-macOS` または `Tentacle-iOS` を選びます。macOS とシミュレータで使えるアドホック署名のコマンドは[ビルドガイド](docs/development.md)にあります。実機で開発する場合は `Config/Local.xcconfig.example` を `Config/Local.xcconfig` にコピーし、自分の Team と Bundle ID を設定します。製品版を使用中の Mac では、ホストの保存データが混在しないよう、テスト用の macOS ユーザを別に用意してください。
+スキームは `Tentacle-macOS` または `Tentacle-iOS` を選びます。macOS とシミュレータで使えるアドホック署名のコマンドは[ビルドガイド](docs/development.ja.md)にあります。実機で開発する場合は `Config/Local.xcconfig.example` を `Config/Local.xcconfig` にコピーし、自分の Team と Bundle ID を設定します。製品版を使用中の Mac では、ホストの保存データが混在しないよう、テスト用の macOS ユーザを別に用意してください。
 
 お使いの Mac に対応する署名済み DMG がある場合は、開いて Tentacle を「アプリケーション」にドラッグします。
 
@@ -67,7 +67,7 @@ open Tentacle.xcodeproj
 
 Mac のサイドバー、またはモバイルのホーム画面にある波形ボタンから「アクティビティ」を開きます。ホスト別や優先度別に項目をまとめ、質問への回答や承認リクエストの確認ができます。Mac では右クリック、モバイルでは左スワイプで、ターミナルを 1 時間ミュートできます。ローカル通知は接続中のクライアントに届きます。Host の実行中は既読状態が同期され、ミュートは現在のデバイスにのみ適用されます。
 
-添付ファイル、複数行の下書き、テーマ、単体 CLI については[ターミナルの操作ガイド](docs/terminal-workbench.md)をご覧ください。
+添付ファイル、複数行の下書き、テーマ、単体 CLI については[ターミナルの操作ガイド](docs/terminal-workbench.ja.md)をご覧ください。
 
 ## セッション履歴
 
@@ -109,8 +109,8 @@ SSH テストでは一時鍵と隔離した SSH サーバーを使用します�
 
 UI の文言を変更するときは、TentacleKit の `L10n`、`L10nKey` と、全 9 言語の `Localizable.strings` を更新してください。対象は簡体字中国語、繁体字中国語、英語、日本語、韓国語、ドイツ語、フランス語、スペイン語、ブラジルポルトガル語です。プレースホルダーを含む文単位で翻訳します。言語を切り替えてもターミナル出力やユーザが付けた名前は変わりません。システムメニューには再起動後に反映されます。
 
-[アーキテクチャ](docs/architecture.md) · [リリース](docs/releasing.md) · [コントリビューション](CONTRIBUTING.md) · [セキュリティ](SECURITY.md)
+[アーキテクチャ](docs/architecture.ja.md) · [リリース](docs/releasing.ja.md) · [コントリビューション](CONTRIBUTING.ja.md) · [セキュリティ](SECURITY.ja.md)
 
 ## ライセンス
 
-本プロジェクト独自のコードとドキュメントは [Apache-2.0](LICENSE) で公開しています。画像、商標、依存ライブラリについては[ブランドの取り扱い](BRANDING.md)と[第三者のライセンス](THIRD_PARTY.md)をご確認ください。
+本プロジェクト独自のコードとドキュメントは [Apache-2.0](docs/license.ja.md) で公開しています。画像、商標、依存ライブラリについては[ブランドの取り扱い](BRANDING.ja.md)と[第三者のライセンス](THIRD_PARTY.ja.md)をご確認ください。

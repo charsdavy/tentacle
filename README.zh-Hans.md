@@ -27,7 +27,7 @@ scripts/tailscale-kit-build.sh
 open Tentacle.xcodeproj
 ```
 
-选择 `Tentacle-macOS` 或 `Tentacle-iOS` 方案。[构建指南](docs/development.md)提供 macOS 和模拟器的本地签名命令。真机开发时，将 `Config/Local.xcconfig.example` 复制为 `Config/Local.xcconfig`，填写自己的 Team 和 Bundle ID。已安装正式版的 Mac 建议使用独立测试用户，避免共用主机状态。
+选择 `Tentacle-macOS` 或 `Tentacle-iOS` 方案。[构建指南](docs/development.zh-Hans.md)提供 macOS 和模拟器的本地签名命令。真机开发时，将 `Config/Local.xcconfig.example` 复制为 `Config/Local.xcconfig`，填写自己的 Team 和 Bundle ID。已安装正式版的 Mac 建议使用独立测试用户，避免共用主机状态。
 
 如果已有适配 Mac 架构的签名 DMG，打开后将 Tentacle 拖入「应用程序」即可安装。
 
@@ -67,7 +67,7 @@ open Tentacle.xcodeproj
 
 从 Mac 侧栏或移动端首页的波形按钮打开「活动」。按主机或优先级分组，回答问题并处理审批请求。在 Mac 上右击活动，或在移动端左滑，可将终端静音一小时。只有在线客户端会收到本地通知。Host 运行期间已读状态跨设备同步，静音仅对当前设备生效。
 
-附件、多行草稿、主题和独立 CLI 的用法见[终端工作台](docs/terminal-workbench.md)。
+附件、多行草稿、主题和独立 CLI 的用法见[终端工作台](docs/terminal-workbench.zh-Hans.md)。
 
 ## 会话历史
 
@@ -109,8 +109,8 @@ SSH 测试使用临时密钥和隔离的 SSH 服务。发布脚本默认关闭�
 
 修改界面文案时，请同步更新 TentacleKit 的 `L10n`、`L10nKey` 和全部九种语言的 `Localizable.strings` 资源，包括简中、繁中、英语、日语、韩语、德语、法语、西班牙语和巴西葡萄牙语。请使用带占位符的完整句子。切换语言会保留终端输出与自定义名称，系统菜单在重启后刷新。
 
-[分层架构](docs/architecture.md) · [打包与发布](docs/releasing.md) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
+[分层架构](docs/architecture.zh-Hans.md) · [打包与发布](docs/releasing.zh-Hans.md) · [贡献指南](CONTRIBUTING.zh-Hans.md) · [安全反馈](SECURITY.zh-Hans.md)
 
 ## 许可
 
-原创代码和文档采用 [Apache-2.0](LICENSE)。图标、商标和依赖的使用范围见[品牌说明](BRANDING.md)和[第三方许可](THIRD_PARTY.md)。
+原创代码和文档采用 [Apache-2.0](docs/license.zh-Hans.md)。图标、商标和依赖的使用范围见[品牌说明](BRANDING.zh-Hans.md)和[第三方许可](THIRD_PARTY.zh-Hans.md)。

@@ -113,4 +113,4 @@ For UI changes, update `L10n`, `L10nKey` and all nine `Localizable.strings` reso
 
 ## License
 
-Original code and documentation are licensed under [Apache-2.0](LICENSE). See [branding](BRANDING.md) and [third-party notices](THIRD_PARTY.md) for artwork, trademarks and dependencies.
+Original code and documentation are licensed under [Apache-2.0](docs/license.md). See [branding](BRANDING.md) and [third-party notices](THIRD_PARTY.md) for artwork, trademarks and dependencies.

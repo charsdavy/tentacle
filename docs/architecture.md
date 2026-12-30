@@ -1,6 +1,8 @@
-# 工程分层
+# Architecture
 
-Swift Package 的各个 target 将基础库、API、跨平台业务和平台应用分开。依赖箭头从调用者指向被调用者。
+**English** · [简体中文](architecture.zh-Hans.md) · [日本語](architecture.ja.md)  |  [Project home](../README.md)
+
+Swift Package targets separate core types, APIs and shared behavior from the platform apps. Arrows point from callers to dependencies.
 
 ```text
 UIKit iOS App / SwiftUI macOS App
@@ -12,67 +14,68 @@ UIKit iOS App / SwiftUI macOS App
                      TentacleKit
 ```
 
-| 模块 | 职责 |
+| Component | Responsibility |
 | --- | --- |
-| TentacleKit | 基础值类型，无 UI 依赖 |
-| ConnectAPI | REST DTO、主机证书校验、Keychain 配对、直连配对 API |
-| TerminalAPI | WSS 二进制帧与兼容 JSON 协议、终端传输 |
-| MultiPlatformKit | 主机与会话状态、连接恢复、输出序列、输入 FIFO、写入租约 |
-| TerminalUI | SwiftTerm UIKit/AppKit 原生视图适配，不执行 shell |
-| iOS App | UIKit 导航、列表、终端键盘、安全区、scene 生命周期 |
-| macOS App | SwiftUI 窗口、AppKit 终端、本机 Host 管理 |
-| Services/Host | 独立 Go 进程：TLS、认证、终端模型、租约、幂等请求 |
-| Services/PtyHost | 持有 PTY 与子进程，Host 交接时缓冲输出 |
+| TentacleKit | Core value types without UI dependencies |
+| ConnectAPI | REST models, host certificate checks, pairing APIs and Keychain storage |
+| TerminalAPI | Binary WSS frames, legacy JSON and terminal transport |
+| MultiPlatformKit | Host and session state, recovery, output sequencing, input FIFO and writer leases |
+| TerminalUI | Native UIKit and AppKit adapters for SwiftTerm |
+| iOS app | UIKit navigation, lists, terminal keyboard, safe areas and scene lifecycle |
+| macOS app | SwiftUI windows, AppKit terminals and local host management |
+| Services/Host | Separate Go process for TLS, authentication, the terminal model, leases and idempotent requests |
+| Services/PtyHost | Owns PTYs and child processes and buffers output during Host handover |
 
-共享业务不依赖 UIKit、AppKit 或 SwiftUI。URLSession 执行网络工作，业务状态在 MainActor 上发布；单一 FIFO 保证输入与控制命令发送顺序。iOS 以 UIKit 为默认，不使用 SwiftUI 主容器；SwiftUI 仅适合有明确收益的局部可选组件。
+Shared logic is independent of UIKit, AppKit and SwiftUI. URLSession handles networking. State updates run on MainActor. A single FIFO orders input and control commands. UIKit owns the iOS app’s main navigation, with SwiftUI available for individual components.
 
-## 连接和执行的边界
+## Connections and execution
 
-客户端只通过 Host REST/WSS 操作目标 Mac。App UI 不直接启动终端任务，Mac 本机服务管理器只负责启动、停止、配置与配对独立 Host。PtyHost 保持会话存活，客户端切后台、断线或关闭窗口均不销毁会话。
+Clients operate the target Mac through Host REST and WSS. The local service manager starts, stops, configures and pairs the independent Host. PtyHost keeps terminal jobs alive when a client goes into the background, loses connectivity or closes its window.
 
-Host 生成持久 TLS 证书。Mac 本机生成十分钟配对邀请；二维码或 JSON 包含 hostId、可达地址、证书指纹和邀请。邀请只能访问 `/v1/pairing`，不能访问终端。控制端生成随机设备凭据，只把 SHA256 经固定证书的 TLS 提交给 Host；目标 Mac 本机批准后，控制端校验主机身份并把独立凭据保存在 Keychain。
+Host creates a persistent TLS certificate. The QR code or JSON carries the hostId, reachable address, certificate fingerprint and a ten-minute invitation. The invitation authorizes only `/v1/pairing`. The client generates a random device credential and submits only its SHA256 digest over pinned TLS. After local approval on the Mac, the client verifies host identity and stores its credential in Keychain.
 
-LAN / Tailscale 地址直接连接 Host 的 HTTPS/WSS。Tailscale 客户端由用户独立安装和登录；本项目不接管 tailnet，不运营发现、帐号或中继服务。已知地址和首次配对由用户提供，不假设 tailnet 成员自动获得 shell 权限。URLSession 固定证书指纹和有效期、拒绝重定向。
+LAN and Tailscale connections use HTTPS/WSS directly. Users control their own tailnet through an embedded or standalone client. Tentacle runs no central discovery, account or relay service. Membership alone gives no shell access. Same-account grants over embedded Tailscale use a separate authorization flow. URLSession checks the certificate fingerprint and validity period and rejects redirects.
 
-macOS 手动 SSH 连接采用同一 Host REST/WSS 协议：系统 OpenSSH 验证 known_hosts 和密钥/agent，远端 `local-authorize` 仅接收随机凭据的摘要，返回 Host 身份与证书指纹；凭据仅保存在客户端 Keychain。传输使用私有 0700 目录内的 Unix socket，经原生 Network.framework loopback 桥送入 URLSession，继续固定 Host 证书。配置只保存 SSH 目标及远端 Host 地址，不保存临时监听端口。每个客户端只关闭自己创建的 SSH 子进程，认证/转发启动可取消，退出不停止远端 PtyHost。SSH 路由不属于本机自动输入授权。
+On macOS, system OpenSSH checks known_hosts and uses keys or an agent. Remote `local-authorize` receives a credential digest and returns the host identity and fingerprint. The raw credential stays in client Keychain. A Unix socket in a private 0700 directory connects through a Network.framework loopback bridge to URLSession. Certificate pinning still applies. Settings store the SSH target and remote Host address, omitting temporary ports. Clients can cancel authentication or forwarding and terminate only their own SSH process. The remote PtyHost survives. SSH connections require explicit input control.
 
-## 生命周期和状态一致性
+## Lifecycle and consistency
 
-终端通过 streamToken、sequence、coverage epoch 和网格尺寸判断能否增量续传，否则重建快照。控制事件按连接检查序列，丢包或订阅溢出后重连获取完整快照。历史仅在独立文本页展示，不能追加到活跃终端流。
+The client checks streamToken, sequence, coverage epoch and grid dimensions before resuming incrementally. Otherwise it rebuilds from a snapshot. Control events have per-connection sequence checks. Gaps and subscription overflows trigger a reconnect and a fresh snapshot. Text history stays separate from the live terminal stream.
 
-所有连接在协议握手时初始只读；macOS 本机 loopback 终端随后自动请求普通输入权，不强制接管，远程与 iOS 仍等待用户操作。获取或接管 writer 后，客户端每十秒续租，服务端按 attachment 与 leaseEpoch 校验每次 input/resize。断线释放输入权；输入绝不自动重放。输入按 64 KiB 分块，发送队列有 1 MiB 预算；超预算断开并显示错误。
+All connections begin read-only. A local macOS loopback terminal then requests input without forcing a takeover. Remote and iOS clients wait for user action. Writers renew every ten seconds. Host checks the attachment and leaseEpoch on each input and resize. Disconnecting releases the lease. Input is never replayed automatically. Chunks are 64 KiB. Exceeding the 1 MiB send queue disconnects the client and surfaces an error.
 
-连接代与发送队列代隔离旧任务；旧发送失败不能清理新连接。瞬态失败指数退避并加入随机抖动，稳定连接一段时间后重置退避。认证、证书或协议错误停止重试并要求用户修正。会话刷新有 generation 检查，防止旧列表覆盖新结果。
+Connection and queue generations keep stale failures from clearing a new connection. Transient errors use exponential backoff with jitter, reset after a stable interval. Authentication, certificate and protocol errors require user intervention. Session refreshes check generations to prevent stale lists from replacing current results.
 
-iOS 只响应所属 windowScene 的前后台变化；回到前台重新 attach。macOS 的 Handoff 在主机刷新后选择目标会话。未知主机只进入配对流程，不能用活动载荷授予权限。
+iOS follows the owning windowScene and reattaches on return to the foreground. macOS Handoff selects a session after refreshing its host. An unknown host must go through pairing. Activity payloads cannot grant access.
 
-## 撤销语义
+## Revocation
 
-忘记主机只删除当前客户端 Keychain 条目。Host 本机可单独撤销设备凭据，活动终端每秒检查授权并断开已撤销设备；PtyHost 任务与其他控制端不受影响。新邀请替换旧邀请而不撤销已批准设备。旧版 CLI `pair` 仍可轮换共享 token。旧云中继连接在读取保存列表时被排除，导入旧中继 JSON 会要求重新配对，防止误把旧 loopback 占位地址作为真实目标。
+Forgetting a host removes the client’s Keychain entry, cache and active connections. Revoke the device separately on the host. Active terminals check grants every second and disconnect revoked devices without disturbing other clients or PtyHost tasks. Replacing an invitation preserves approved devices. The legacy CLI `pair` command still rotates a shared token. Saved legacy cloud relay entries are filtered out. Importing legacy relay JSON requires pairing again to avoid treating placeholder loopback addresses as real destinations.
 
-## 兼容性
+## Compatibility
 
-App target 与 Package platforms 同时固定 iOS 17.0、macOS 15.0。SwiftTerm 1.99.4 使用 Swift 6.2，因此构建要求 Xcode 26 起，运行最低版本不随之提高。没有共享全局可变终端会话；每个窗口拥有自己的 viewer 与租约状态。
+The apps and packages target iOS 17.0 and macOS 15.0. SwiftTerm 1.99.4 requires Swift 6.2 and Xcode 26 or later to build. Each window owns its viewer and lease state. There is no global mutable terminal session.
 
-## 后台服务
+## Background services
 
-终端连接定期发送 WebSocket ping，超过响应期限主动关闭连接，让单一重连循环重新建链。所有业务流量直接发往目标 Host 或经用户配置的 SSH 通道。
+Periodic WebSocket pings detect stalled connections. A missed deadline closes the connection and activates one reconnect loop. Traffic goes directly to Host or through the configured SSH tunnel.
 
-Mac 使用捆绑的 LaunchAgent plist 与 SMAppService 提供用户可见的登录启动设置。仅用户切换开关时注册服务；开发隔离验证环境禁止注册。系统可能要求在后台项目中批准，服务状态如实显示。
+The macOS app registers its bundled LaunchAgent through SMAppService when the user enables login startup. Isolated test environments disable registration. The UI reflects any pending background item approval in System Settings.
 
+## Local sessions and layouts
 
-## 本机入口与布局
+The local CLI `local-authorize` stores a separate credential digest on Host and the raw credential in Keychain. The default service listens on loopback, needs no account and preserves existing remote pairing tokens.
 
-macOS 的本机入口复用独立 Host/PtyHost，通过本地 CLI `local-authorize` 写入独立凭据摘要，原始凭据进入 Keychain。无需帐号登录，不轮换已有远程配对 token，默认服务仅监听 loopback。
+`PaneLayout` keeps a local split tree per host, workspace and tab independently of process lifetime. `WorkspaceModel.hasLoadedSessions` distinguishes an unloaded list from a successfully loaded empty snapshot to protect saved layouts during startup and host changes.
 
-客户端分屏树位于 `PaneLayout`，按主机/工作区/标签保存在本地；与进程生命周期分离。`WorkspaceModel.hasLoadedSessions` 区分未加载与已成功读取的空快照，防止启动/切换主机时误删除已保存布局。
+### Power management
 
-### Host 电源生命周期
+The Host serve loop owns the idle sleep assertion. Sharing, `power-settings.json` and the power source determine when it runs. The default is AC only. Changes apply immediately and appear in `runtime.json`. A caffeinate process tied to the Host PID releases the assertion even after SIGKILL. Normal mode leaves global sleep settings alone.
 
-防空闲休眠由 Go Host 的 serve 循环拥有，而非 SwiftUI 设置页。共享监听 + `power-settings.json` 策略 + 电源来源共同决定断言生命周期。默认仅 AC；设置实时更新并在 `runtime.json` 暴露状态。独立 caffeinate 子进程绑定 Host PID，Host 被 SIGKILL 也不遗留断言。普通模式不修改系统全局休眠策略。可选合盖模式由管理员批准的独立 LaunchDaemon 执行，通过仅本机 Unix socket 接受同 Team 签名 Host 的受限请求。Host 每两秒续约，十秒无心跳或进程身份变化后恢复；持久恢复记录在辅助服务异常重启时恢复原配置。低电量或供电条件不满足时释放。参见 Services/Power/README.md。
+The optional administrator-approved LaunchDaemon accepts restricted requests from a Host signed by the same team over a local Unix socket. Host renews every two seconds. A ten-second timeout, process identity change or unsuitable power state releases the lease. A persistent recovery record restores settings after a helper restart. See the [closed-lid helper](../Services/Power/README.md).
 
-## 活动和窗格
+## Activity and panes
 
-Host 在独立的程序状态记录中合并 OSC 7501、Hook、显式信号和退出事件，保留原来的 Relay 状态与任务交接接口。每个终端最多保存 64 条程序记录。全主机订阅从 `bus.ready` 的序号开始处理后续事件，遇到缺口重新连接并获取快照。状态确认以会话 ID 与更新时间匹配，不会确认新一轮活动。
+Host combines OSC 7501, hooks, explicit signals and exit events in up to 64 program records per terminal. Relay state and handoff interfaces remain available. Host-wide subscriptions start at the sequence from `bus.ready` and reconnect for a snapshot after gaps. Acknowledgments match the session ID and update time to avoid acknowledging newer activity.
 
-工作区文档的可选 `paneLayouts` 字段按 `tab/<tabID>` 或 `all` 保存前序节点数组。叶节点指向会话，分隔节点包含稳定 ID、方向、比例和两个子树。Host 限制深度、节点数和比例，裁剪已移走或关闭的会话。未发送该字段的旧客户端保留原布局，显式空数组清除对应布局。写入复用工作区的 revision，冲突时重新读取并提示用户。连续拖动在客户端合并待写入的布局，焦点和最大化不写入 Host。
+The optional `paneLayouts` field stores preorder node arrays under `tab/<tabID>` or `all`. Leaves identify sessions. Split nodes contain a stable ID, direction, ratio and two subtrees. Host bounds depth, count and ratios and prunes moved or closed sessions. Omitted fields preserve existing layouts for older clients. An explicit empty array clears the layout. Writes use the workspace revision. On conflicts the client reloads and notifies the user. It coalesces drag updates and keeps focus and zoom local.

@@ -1,38 +1,41 @@
-# Tentacle 合盖运行辅助服务
+# Tentacle closed-lid helper
 
-合盖运行是**默认关闭的独立选项**，不需要第三方防休眠 App，也不需要服务器。普通防空闲休眠仍由 Host 使用系统 `caffeinate` 完成。
+**English** · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md)  |  [Project home](../../README.md)
 
-## 使用条件与行为
+Closed-lid operation is **off by default** and requires no third-party app or server. Host uses the system `caffeinate` tool for ordinary idle sleep prevention.
 
-1. 使用包含 `tentacle-power` 的团队签名、公证版本，建议安装到 `/Applications`。临时签名的开发构建不会注册辅助服务。
-2. 在「共享此 Mac → 保持 Mac 唤醒」选择供电范围：仅接电源（默认），或接电源及电池；防空闲休眠另有总开关。
-3. 显式开启「合盖后保持运行」。App 使用 `SMAppService.daemon` 注册捆绑 LaunchDaemon，由管理员在 macOS 系统设置中批准；批准前显示待授权，不显示为已生效。
-4. 只有 Host 正在允许远程连接且符合供电范围时才申请合盖租约。完整退出 Tentacle、关闭此模式或停止共享时，Host 释放自己的租约。电池供电且剩余电量不高于 15% 时暂停。
+## Requirements and behavior
 
-合盖模式临时设置系统级 `pmset -a disablesleep 1`，会影响包括手动 Sleep 在内的系统睡眠。它与普通防空闲睡眠不是同一权限或效果。保持设备通风，不把运行中的 Mac 放入包内。该设置属于全机共享状态；不要同时让其他工具修改它，macOS 未提供跨工具所有权协议。
+1. Use a team-signed, notarized build containing `tentacle-power`, preferably installed in `/Applications`. Ad-hoc development builds do not register the helper.
+2. Under **Share This Mac → Keep Mac Awake**, choose AC power only (default) or AC and battery. Ordinary idle sleep prevention has its own switch.
+3. Enable **Keep Running with the Lid Closed**. The app registers a bundled LaunchDaemon with `SMAppService.daemon`. An administrator must approve it in System Settings. Until then the app shows approval pending.
+4. Host requests a lease only while sharing is active and the power policy allows it. Quitting Tentacle completely, disabling the mode or stopping sharing releases that host’s lease. On battery, operation pauses at 15% or below.
 
-此命令未列入当前 `pmset` man page 的正式设置清单，不属于有跨版本保证的公开 API。每次应用均读取 `SleepDisabled` 验证写入结果；这仍不能替代目标型号/macOS 的物理合盖与网络连续性验收。
+Closed-lid mode temporarily applies the system-wide setting `pmset -a disablesleep 1`. This affects even manual sleep. Keep the Mac ventilated and out of a bag while running. Avoid other tools that change this setting concurrently. The system has no common ownership mechanism for competing tools.
 
-## 信任与生命周期
+The current `pmset` manual does not list this setting. Compatibility across releases is uncertain. The helper reads back `SleepDisabled` after each change. Verify actual lid closure and network continuity on the target Mac and OS version.
 
-- LaunchDaemon：`cn.charsdavy.tentacle.power`，只在管理员批准后运行；构建、打开设置和普通防休眠不会注册它。
-- IPC 仅 Unix socket `/var/run/cn.charsdavy.tentacle.power/control.sock`。目录由 root 拥有。服务从内核获取对端 PID，并校验动态代码签名：Apple 签名链、与服务自身相同的 Team ID、`cn.charsdavy.tentacle.host` 标识。临时签名或任意本地进程被拒绝。
-- 请求仅允许 `off/ac/always`，不接受命令、路径、PID 或环境变量。目标 PID 来自 socket 对端，不能替其他进程申请租约。
-- Host 每两秒续约；租约十秒失效，同时核对 PID 启动时间，进程退出或 PID 重用不延续租约。多 Host/多用户有独立租约，最后一个有效租约结束后恢复。
-- 修改前将原设置记录到 root 私有目录 `/var/db/cn.charsdavy.tentacle.power/restore.json`，再修改并读回验证。如果原来已经禁止睡眠，不取得其所有权，也不在结束时强制开启睡眠。
-- 正常退出和 SIGTERM 恢复原值。launchd KeepAlive 重启崩溃的服务时，先恢复日志中的原值，再接受新租约。恢复失败时保留日志，不把失败报告为成功。原 App/辅助服务必须仍可被 launchd 启动；同时强行移除程序或阻止恢复服务启动不在自动恢复保证内。
-- 辅助服务通过内核 `proc_pidinfo` 和 `IOKit` 读取进程启动时间、电源状态与 `SleepDisabled`，仅在切换睡眠开关或降级兜底时执行固定绝对路径的 `pmset`，IPC 输入不进入 shell。事件循环使用 `kqueue`：无活跃租约（包括 Tentacle 退出后）时无限期阻塞等待事件，**零定时唤醒、零后台能耗**；同时通过 `EVFILT_VNODE` 监听二进制与 `.app` 目录变更，在升级替换或卸载 App 后自动恢复睡眠并由 `launchd` 拉起新版守护进程。App 启动时仅在 LaunchDaemon plist 变更时等待 BTM 收敛后安全重注册，并在 `closedDisplay` 已开启但服务处于 `notRegistered` 时自动恢复注册。构建使用与 App 相同的签名身份；不安装 sudoers 规则或全局密码豁免。
+## Trust and lifecycle
 
-## 验证
+- The `cn.charsdavy.tentacle.power` LaunchDaemon runs only with administrator approval. Building the app, opening settings and normal idle prevention do not register it.
+- IPC uses only `/var/run/cn.charsdavy.tentacle.power/control.sock` in a root-owned directory. The helper obtains the peer PID from the kernel and verifies the running code’s Apple signing chain, matching Team ID and `cn.charsdavy.tentacle.host` identifier. It rejects ad-hoc signatures and unrelated processes.
+- Requests accept only `off/ac/always`. Commands, paths, PIDs and environment variables are excluded. A lease belongs to the socket peer.
+- Host renews every two seconds. A lease expires after ten seconds. Checking process start time prevents PID reuse from extending it. Each host and user has an independent lease. Restoration occurs after the last valid lease ends.
+- Before a change, the helper saves the original value in the root-private file `/var/db/cn.charsdavy.tentacle.power/restore.json` and verifies the new value after writing. If sleep was already disabled, it leaves that setting in place on exit.
+- Normal exit and SIGTERM restore the original value. When launchd KeepAlive restarts the helper after a crash, it restores the recorded setting before accepting leases. On failure it retains the record and reports the failure. Recovery depends on launchd still being able to start the helper.
+- The helper reads process start time, power and `SleepDisabled` using `proc_pidinfo` and `IOKit`. It calls `pmset` by fixed absolute path only for changes or fallback. No IPC input reaches a shell.
+- With no leases, `kqueue` waits without a timer. `EVFILT_VNODE` watches the binary and app directory so replacement or removal triggers restoration and launchd can start the new daemon. After a LaunchDaemon plist change, the app waits for background task management to settle before registering again. It also restores registration when `closedDisplay` is enabled and the service is `notRegistered`. The helper uses the app’s signing identity and installs no sudoers or password exemptions.
+
+## Verification
 
 ```sh
-# 纯策略/恢复测试，不需要 root，不修改系统电源设置
+# Policy and recovery simulations without root or system setting changes
 .build/host/tentacle-power --self-test
 
-# 实际普通防休眠断言、释放、异常退出测试（隔离 Host）
+# Real idle assertion, release and abnormal exit with an isolated host
 python3 scripts/test-keep-awake.py
 ```
 
-2026-11-30：macOS 构建、Go race 测试、真实普通防休眠断言生命周期、辅助服务恢复/租约/电源策略模拟测试，以及 Mac 中英文 UI 已检查。自动测试使用隔离 Host，禁止注册系统服务。尚未验收管理员实际批准、真实系统 `disablesleep` 写入/恢复、辅助服务真实崩溃重启和物理合盖后 Tailscale 连续在线；不得将模拟恢复测试描述为这些实测通过。
+On 2026-11-30, checks covered the macOS build, Go race tests, the ordinary idle assertion lifecycle, simulated recovery, lease and power policies, and Chinese and English Mac UI. Automated tests used an isolated host with registration disabled. Administrator approval, real system setting changes and restoration, recovery after a real helper crash, and Tailscale continuity with the lid closed still need physical testing.
 
-依据：本地 Apple SDK `ServiceManagement/SMAppService.h` 的注册/管理员批准/公证要求；[Apple IOKit 头文件](https://github.com/apple-oss-distributions/IOKitUser/blob/main/pwr_mgt.subproj/IOPMLib.h) 对普通防空闲休眠与合盖休眠的区分。源码里的 `--self-test` 只使用内存替身，不执行系统命令。
+See `ServiceManagement/SMAppService.h` in the Apple SDK and the [IOKit header](https://github.com/apple-oss-distributions/IOKitUser/blob/main/pwr_mgt.subproj/IOPMLib.h). The `--self-test` mode uses in-memory substitutes and executes no system commands.
